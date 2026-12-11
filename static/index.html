@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Friend 🎄</title>
+<style>
+  :root { --red:#b3122e; --deep:#7a1020; --green:#1f6b45; --gold:#e8b84a; --cream:#fff8ef; --ink:#2b1a1a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink);
+         background: radial-gradient(circle at 20% 0%, #c8213d 0, var(--deep) 55%, #4a0812 100%) fixed; min-height:100vh; }
+  .snow { position:fixed; inset:0; pointer-events:none; background-image:
+          radial-gradient(2px 2px at 20px 30px,#fff8,transparent), radial-gradient(2px 2px at 120px 80px,#fff6,transparent),
+          radial-gradient(1.5px 1.5px at 60px 140px,#fff7,transparent), radial-gradient(2px 2px at 160px 170px,#fff5,transparent);
+          background-size:200px 200px; animation: fall 18s linear infinite; }
+  @keyframes fall { to { background-position: 0 200px; } }
+  header { text-align:center; color:#fff; padding:28px 16px 8px; position:relative; }
+  header h1 { margin:0; font-size:2rem; letter-spacing:.5px; }
+  header p { margin:6px 0 0; opacity:.9; }
+  .budget { display:inline-block; margin-top:10px; background:var(--gold); color:var(--deep); font-weight:700; padding:4px 12px; border-radius:99px; }
+  nav { display:flex; gap:8px; justify-content:center; padding:14px; position:relative; flex-wrap:wrap; }
+  nav button { border:0; padding:10px 16px; border-radius:99px; font-size:1rem; font-weight:600; background:#ffffff22; color:#fff; cursor:pointer; }
+  nav button.on { background:#fff; color:var(--deep); }
+  main { max-width:640px; margin:0 auto; padding:0 14px 60px; position:relative; }
+  .card { background:var(--cream); border-radius:18px; padding:18px; box-shadow:0 10px 30px #0005; margin-bottom:16px; }
+  h2 { margin:0 0 12px; color:var(--deep); font-size:1.25rem; }
+  label { display:block; font-weight:600; margin:12px 0 6px; }
+  input[type=text], input[type=password], textarea { width:100%; padding:12px; border:2px solid #e6d6c4; border-radius:12px; font:inherit; background:#fff; }
+  textarea { min-height:80px; resize:vertical; }
+  .btn { display:inline-block; border:0; border-radius:12px; padding:13px 18px; font-size:1rem; font-weight:700; cursor:pointer; background:var(--green); color:#fff; }
+  .btn.red { background:var(--red); } .btn.ghost { background:#0000; color:var(--deep); border:2px solid #e6d6c4; }
+  .btn.wide { width:100%; margin-top:14px; } .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .photo-pick { display:flex; align-items:center; gap:14px; }
+  .avatar { width:64px; height:64px; border-radius:50%; object-fit:cover; background:#ecdccb; display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex:none; color:var(--deep); font-weight:700; }
+  .list { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+  .person { display:flex; align-items:center; gap:12px; background:#fff; padding:10px; border-radius:14px; border:2px solid #f0e3d5; }
+  .person .info { flex:1; min-width:0; } .person .name { font-weight:700; }
+  .person .desc { font-size:.9rem; opacity:.75; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .person button { flex:none; }
+  .pick { cursor:pointer; transition: transform .1s; width:100%; text-align:left; font:inherit; color:inherit; }
+  .pick:active { transform:scale(.98); }
+  .pick.done { opacity:.45; cursor:default; }
+  .tag { font-size:.8rem; padding:3px 8px; border-radius:99px; background:#e9f3ec; color:var(--green); font-weight:700; }
+  .tag.mine { background:var(--gold); color:var(--deep); }
+  .msg { padding:10px 12px; border-radius:10px; margin-top:12px; font-weight:600; }
+  .msg.err { background:#fde3e6; color:var(--red); } .msg.ok { background:#e2f4e8; color:var(--green); }
+  .muted { opacity:.7; font-size:.95rem; }
+  .qr { text-align:center; } .qr img { width:min(280px,80%); background:#fff; border-radius:12px; }
+  .url { font-family: ui-monospace, monospace; background:#fff; padding:8px 10px; border-radius:8px; display:inline-block; margin-top:8px; word-break:break-all; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  /* reveal */
+  .overlay { position:fixed; inset:0; background:#2a0409ee; display:flex; align-items:center; justify-content:center; z-index:10; padding:20px; }
+  .reveal { text-align:center; color:#fff; width:100%; max-width:420px; }
+  .gift { font-size:7rem; cursor:pointer; animation: wobble 1.2s ease-in-out infinite; user-select:none; }
+  @keyframes wobble { 0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(6deg) scale(1.05)} }
+  .result { background:var(--cream); color:var(--ink); border-radius:22px; padding:24px; animation: pop .5s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes pop { from { transform:scale(.3); opacity:0 } to { transform:scale(1); opacity:1 } }
+  .result .big { width:170px; height:170px; border-radius:50%; object-fit:cover; border:6px solid var(--gold); margin:6px auto 12px; display:flex; align-items:center; justify-content:center; font-size:4rem; background:#ecdccb; color:var(--deep); font-weight:800; }
+  .result h3 { margin:0; font-size:1.8rem; color:var(--deep); }
+  .result .d { margin:10px 0 0; font-size:1.05rem; white-space:pre-wrap; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<header>
+  <h1>🎄 Christmas Friend 🎁</h1>
+  <p>Draw your secret Christmas friend and get them a gift</p>
+  <span class="budget" id="budget">Budget</span>
+</header>
+<nav>
+  <button data-tab="draw" class="on">🎁 Choose your Christmas friend</button>
+  <button data-tab="people">👥 Participants</button>
+  <button data-tab="host" id="hostTab" class="hidden">⭐ Host</button>
+</nav>
+<main>
+  <!-- DRAW -->
+  <section id="tab-draw">
+    <div class="card">
+      <h2>Who are you?</h2>
+      <p class="muted" id="drawHint"></p>
+      <div class="list" id="drawList"></div>
+      <div id="drawMsg"></div>
+    </div>
+  </section>
+
+  <!-- PARTICIPANTS -->
+  <section id="tab-people" class="hidden">
+    <div class="card" id="addCard">
+      <h2>Add a participant</h2>
+      <form id="addForm">
+        <label>Photo</label>
+        <div class="photo-pick">
+          <div class="avatar" id="preview">📷</div>
+          <input type="file" id="photo" accept="image/*">
+        </div>
+        <label for="name">Name</label>
+        <input type="text" id="name" maxlength="40" placeholder="e.g. Maria" required>
+        <label for="desc">A little about them (likes, hobbies, gift ideas)</label>
+        <textarea id="desc" maxlength="300" placeholder="Loves dark chocolate, reads fantasy books, always cold 🧣"></textarea>
+        <label for="newpin">Secret PIN (4 to 8 digits)</label>
+        <input type="password" id="newpin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Only you should know it">
+        <p class="muted" style="margin:6px 0 0">You'll need this PIN to draw and to see your Christmas friend again, so nobody else can draw as you. If someone else is adding you, type it in yourself.</p>
+        <button class="btn wide" type="submit" id="addBtn">Add to the list</button>
+        <div id="addMsg"></div>
+      </form>
+    </div>
+    <div class="card hidden" id="lockedCard">
+      <h2>The draw has started 🎉</h2>
+      <p class="muted">New people can't join now. The host can reset the draw to add more.</p>
+    </div>
+    <div class="card">
+      <h2>Everyone in (<span id="count">0</span>)</h2>
+      <div class="list" id="peopleList"></div>
+    </div>
+  </section>
+
+  <!-- HOST -->
+  <section id="tab-host" class="hidden">
+    <div class="card" id="pinCard">
+      <h2>Host login</h2>
+      <p class="muted">Only the person running the draw needs this.</p>
+      <label for="pin">Host PIN</label>
+      <input type="text" id="pin" inputmode="numeric" autocomplete="off">
+      <button class="btn wide" type="button" id="pinBtn">Log in as host</button>
+      <div id="pinMsg"></div>
+    </div>
+    <div id="hostOnly">
+    <div class="card qr">
+      <h2>Scan to join 📱</h2>
+      <img src="/qr.svg" alt="QR code">
+      <div><span class="url" id="url"></span></div>
+      <p class="muted" id="wifiNote">Phones must be on the same Wi-Fi as this computer.</p>
+    </div>
+    <div class="card">
+      <h2>Run the draw</h2>
+      <p class="muted" id="hostStatus"></p>
+      <div class="row">
+        <button class="btn" id="startBtn">🎲 Start the draw</button>
+        <button class="btn red" id="resetBtn">↺ Reset draw</button>
+      </div>
+      <p class="muted">Starting secretly pairs everyone (nobody gets themselves). Nobody, not even the host, can see the pairs. Reset throws the pairs away so you can add or remove people and draw again.</p>
+      <div id="hostMsg"></div>
+    </div>
+    <div class="card">
+      <h2>Forgotten PINs</h2>
+      <p class="muted">Resetting a PIN lets that person choose a new one the next time they tap their name. It never shows you who they drew.</p>
+      <div class="list" id="pinList"></div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<div class="overlay hidden" id="pinAsk">
+  <div class="card" style="max-width:360px;width:100%">
+    <h2 id="pinTitle"></h2>
+    <p class="muted" id="pinHelp"></p>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="8" autocomplete="off">
+    <div id="pinErr"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghost" type="button" id="pinCancel">Cancel</button>
+      <button class="btn" type="button" id="pinOk">Open my gift</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="overlay">
+  <div class="reveal">
+    <div id="stage1">
+      <p style="font-size:1.2rem">Hi <b id="youName"></b>! Tap the gift to reveal your Christmas friend</p>
+      <div class="gift" id="gift">🎁</div>
+      <p class="muted">Make sure nobody is looking 👀</p>
+    </div>
+    <div id="stage2" class="hidden">
+      <div class="result">
+        <div class="muted">Your Christmas friend is</div>
+        <div id="fPhoto"></div>
+        <h3 id="fName"></h3>
+        <p class="d" id="fDesc"></p>
+        <p class="muted" style="margin-top:14px">Budget <b id="fBudget"></b> · Keep it secret! 🤫</p>
+        <button class="btn wide" id="closeBtn">Got it, hide it</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let S = null, photoData = null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials = n => esc(n.trim().split(/\s+/).map(w => w[0]).slice(0,2).join("").toUpperCase());
+const avatar = (p, cls="avatar") => p.photo ? `<img class="${cls}" src="${p.photo}" alt="">` : `<div class="${cls}">${initials(p.name)}</div>`;
+const msg = (el, text, ok) => { $(el).innerHTML = text ? `<div class="msg ${ok?'ok':'err'}">${esc(text)}</div>` : ""; };
+
+const getPin = () => { try { return localStorage.getItem("hostPin") || ""; } catch (e) { return ""; } };
+async function api(path, body) {
+  const headers = {"X-Host-Pin": getPin()};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const r = await fetch(path, body === undefined ? {headers} : {method:"POST", headers, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({error:"Server error"}));
+  if (!r.ok) throw new Error(j.error || "Something went wrong");
+  return j;
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  ["draw","people","host"].forEach(t => $("#tab-"+t).classList.toggle("hidden", t !== b.dataset.tab));
+});
+
+async function refresh() {
+  try { S = await api("/api/state"); } catch (e) { return; }
+  $("#budget").textContent = "Gift budget: " + S.budget;
+  $("#hostTab").classList.toggle("hidden", !S.isHost && !S.needPin);
+  $("#pinCard").classList.toggle("hidden", S.isHost);
+  $("#hostOnly").classList.toggle("hidden", !S.isHost);
+  $("#wifiNote").classList.toggle("hidden", S.needPin);
+  $("#url").textContent = S.url;
+  $("#count").textContent = S.participants.length;
+  $("#addCard").classList.toggle("hidden", S.started);
+  $("#lockedCard").classList.toggle("hidden", !S.started);
+
+  $("#peopleList").innerHTML = S.participants.map(p => `
+    <div class="person">${avatar(p)}
+      <div class="info"><div class="name">${esc(p.name)}</div><div class="desc">${esc(p.desc) || "&nbsp;"}</div></div>
+      ${S.isHost && !S.started ? `<button class="btn ghost" onclick="del('${p.id}','${esc(p.name).replace(/'/g,"")}')">✕</button>` : ""}
+    </div>`).join("") || `<p class="muted">Nobody yet. Add the first person!</p>`;
+
+  const left = S.participants.filter(p => !p.drawn).length;
+  $("#drawHint").textContent = !S.started
+    ? (S.participants.length ? "Waiting for the host to start the draw. Meanwhile, make sure everyone is on the Participants list." : "No participants yet. Add people in the Participants tab.")
+    : `Tap your own name to find out who you are buying a gift for. ${left} of ${S.participants.length} still to draw.`;
+  $("#drawList").innerHTML = S.started ? S.participants.map(p => {
+    const tag = p.locked ? '<span class="tag mine">Locked</span>' : !p.hasPin ? '<span class="tag mine">Set a new PIN</span>' : p.drawn ? '<span class="tag">✓ drawn</span>' : '';
+    return `<button class="person pick" onclick="draw('${p.id}')">
+      ${avatar(p)}<div class="info"><div class="name">${esc(p.name)}</div></div>${tag}
+    </button>`;
+  }).join("") : "";
+
+  if (S.isHost) {
+    $("#pinList").innerHTML = S.participants.map(p => `<div class="person">${avatar(p)}
+      <div class="info"><div class="name">${esc(p.name)}</div><div class="desc">${p.locked ? "Locked after wrong PINs" : p.hasPin ? "Has a PIN" : "Will choose a new PIN"}</div></div>
+      <button class="btn ghost" onclick="resetPin('${p.id}')">Reset PIN</button></div>`).join("") || `<p class="muted">Nobody yet.</p>`;
+    const n = S.participants.length, d = S.participants.filter(p => p.drawn).length;
+    $("#hostStatus").textContent = S.started ? `Draw is running: ${d} of ${n} people have drawn.` : `${n} participant(s). You need at least 3 to start.`;
+    $("#startBtn").disabled = S.started || n < 3;
+    $("#resetBtn").disabled = !S.started;
+  }
+}
+
+window.draw = async id => {
+  const p = S.participants.find(x => x.id === id);
+  if (!p) return;
+  if (p.locked) return msg("#drawMsg", `Too many wrong PINs for ${p.name}. Ask the host to reset the PIN.`);
+  msg("#drawMsg", "");
+  const pin = await askPin(p);
+  if (pin === null) return;
+  try {
+    const r = await api("/api/draw", {id, pin});
+    $("#pinAsk").classList.add("hidden");
+    $("#youName").textContent = r.you;
+    const f = r.friend;
+    $("#fPhoto").innerHTML = f.photo ? `<img class="big" src="${f.photo}" alt="">` : `<div class="big">${initials(f.name)}</div>`;
+    $("#fName").textContent = f.name;
+    $("#fDesc").textContent = f.desc || "";
+    $("#fBudget").textContent = S.budget;
+    $("#stage1").classList.remove("hidden"); $("#stage2").classList.add("hidden");
+    $("#overlay").classList.remove("hidden");
+    refresh();
+  } catch (e) { $("#pinAsk").classList.add("hidden"); msg("#drawMsg", e.message); refresh(); }
+};
+function askPin(p) {
+  return new Promise(res => {
+    $("#pinTitle").textContent = p.hasPin ? `Hi ${p.name}!` : `${p.name}, choose a new PIN`;
+    $("#pinHelp").textContent = p.hasPin ? `Type your secret PIN to see your Christmas friend. Not ${p.name}? Please cancel.` : "Your PIN was reset. Pick a new one with 4 to 8 digits and remember it.";
+    $("#pinInput").value = ""; $("#pinErr").innerHTML = "";
+    $("#pinAsk").classList.remove("hidden"); $("#pinInput").focus();
+    const done = v => { $("#pinOk").onclick = $("#pinCancel").onclick = $("#pinInput").onkeydown = null; if (v === null) $("#pinAsk").classList.add("hidden"); res(v); };
+    $("#pinOk").onclick = () => { const v = $("#pinInput").value.trim(); if (!/^\d{4,8}$/.test(v)) { msg("#pinErr", "The PIN is 4 to 8 digits."); return; } $("#pinOk").disabled = true; done(v); setTimeout(() => $("#pinOk").disabled = false, 800); };
+    $("#pinCancel").onclick = () => done(null);
+    $("#pinInput").onkeydown = e => { if (e.key === "Enter") $("#pinOk").click(); };
+  });
+}
+window.resetPin = async id => {
+  const p = S.participants.find(x => x.id === id);
+  if (!p || !confirm(`Reset ${p.name}'s PIN? They will choose a new one next time they tap their name.`)) return;
+  try { await api(`/api/participants/${id}/resetpin`, {}); msg("#hostMsg", `${p.name}'s PIN was reset.`, true); refresh(); } catch (e) { msg("#hostMsg", e.message); }
+};
+$("#gift").onclick = () => { $("#stage1").classList.add("hidden"); $("#stage2").classList.remove("hidden"); };
+$("#closeBtn").onclick = () => $("#overlay").classList.add("hidden");
+
+window.del = async (id, name) => {
+  if (!confirm(`Remove ${name}?`)) return;
+  try { await api(`/api/participants/${id}/delete`, {}); refresh(); } catch (e) { alert(e.message); }
+};
+
+// Shrink photos on the phone before upload (max 700px, JPEG).
+$("#photo").onchange = e => {
+  const file = e.target.files[0]; if (!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const max = 700, k = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    photoData = c.toDataURL("image/jpeg", 0.85);
+    $("#preview").outerHTML = `<img class="avatar" id="preview" src="${photoData}">`;
+    URL.revokeObjectURL(img.src);
+  };
+  img.onerror = () => msg("#addMsg", "Couldn't read that photo. Try a JPG or PNG.");
+  img.src = URL.createObjectURL(file);
+};
+
+$("#addForm").onsubmit = async e => {
+  e.preventDefault();
+  $("#addBtn").disabled = true;
+  try {
+    const p = await api("/api/participants", {name: $("#name").value, desc: $("#desc").value, pin: $("#newpin").value, photo: photoData});
+    msg("#addMsg", `${p.name} is in! 🎉`, true);
+    e.target.reset(); photoData = null;
+    $("#preview").outerHTML = `<div class="avatar" id="preview">📷</div>`;
+    refresh();
+  } catch (err) { msg("#addMsg", err.message); }
+  $("#addBtn").disabled = false;
+};
+
+$("#startBtn").onclick = async () => {
+  if (!confirm("Start the draw? Nobody can be added after this (unless you reset).")) return;
+  try { await api("/api/start", {}); msg("#hostMsg", "The draw has started! Everyone can now pick their name.", true); refresh(); }
+  catch (e) { msg("#hostMsg", e.message); }
+};
+$("#resetBtn").onclick = async () => {
+  if (!confirm("Reset the draw? All pairs are thrown away and everyone must draw again.")) return;
+  try { await api("/api/reset", {}); msg("#hostMsg", "Draw reset.", true); refresh(); }
+  catch (e) { msg("#hostMsg", e.message); }
+};
+
+$("#pinBtn").onclick = async () => {
+  try { localStorage.setItem("hostPin", $("#pin").value.trim()); } catch (e) {}
+  const r = await api("/api/hostcheck", {}).catch(() => ({ok:false}));
+  msg("#pinMsg", r.ok ? "" : "That PIN is not right.");
+  refresh();
+};
+
+refresh();
+setInterval(refresh, 4000);
+</script>
+</body>
+</html>
