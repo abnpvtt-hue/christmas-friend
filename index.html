@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas 2026 @Dortmund</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --coral:#ef5a64; --coral2:#f47b6f; --deep:#c93a46; --ink:#1f2430; --soft:#7b8194; --bg:#eef1f7; --line:#e8ebf2;
+          --t1:#dcecfd; --t2:#fde8dc; --t3:#fbe0e7; --t4:#dcf4ea; --mint:#cdeccf; --mint2:#a9dcb1; --gold:#e9b949; }
+  * { box-sizing:border-box; min-width:0; }
+  body { margin:0; font:15px/1.55 Poppins, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); min-height:100vh; overflow-x:clip; }
+  .app { max-width:520px; margin:0 auto; background:#fff; min-height:100vh; padding:0 0 40px; box-shadow:0 0 60px #1f24300f; }
+  @media (min-width:560px) { .app { margin:24px auto; min-height:0; border-radius:36px; overflow:hidden; } }
+  .top { display:flex; align-items:center; gap:12px; padding:22px 20px 6px; }
+  .me { width:44px; height:44px; border-radius:50%; background:var(--t3); display:flex; align-items:center; justify-content:center; font-size:22px; flex:none; }
+  .top b { display:block; font-size:15px; font-weight:600; } .top small { color:var(--soft); font-size:13px; }
+  .heart { margin-left:auto; color:var(--coral); font-size:22px; }
+  .hero { margin:14px 20px 6px; border-radius:26px; padding:22px 20px; background:linear-gradient(135deg,#e3f5e2,var(--mint) 60%,var(--mint2)); display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); align-items:center; gap:6px; overflow:hidden; }
+  .hero h1 { margin:0; font-size:clamp(24px,6.6vw,30px); line-height:1.1; font-weight:700; }
+  .hero h1 span { display:block; color:var(--coral); }
+  .hero p { margin:8px 0 14px; font-size:13px; color:#3d4a40; }
+  .hero svg { width:100%; height:auto; max-height:170px; }
+  .hero { position:relative; container-type:inline-size; padding-top:62px; }
+  .hero > div, .hero > svg:not(.sleigh):not(.herotree) { position:relative; z-index:1; }
+  .hero svg.sleigh { position:absolute; z-index:2; top:4px; left:0; width:150px; max-height:none; pointer-events:none; animation: hsFly 11s linear infinite; }
+  @keyframes hsFly { 0% { transform:translate(-160px,14px) rotate(-6deg); opacity:0; } 5% { opacity:1; } 30% { transform:translate(22cqw,2px) rotate(-2deg); } 55% { transform:translate(48cqw,10px) rotate(3deg); } 80% { transform:translate(74cqw,0) rotate(-3deg); } 95% { opacity:1; } 100% { transform:translate(100cqw,-8px) rotate(-8deg); opacity:0; } }
+  .sleigh .deer { animation: hsHop .5s ease-in-out infinite alternate; } .sleigh .d2 { animation-delay:-.25s; }
+  @keyframes hsHop { to { translate:0 -3px; } }
+  .sleigh .legs path { transform-box:fill-box; transform-origin:top; animation: hsGallop .5s ease-in-out infinite alternate; } .sleigh .legs path:nth-child(2n) { animation-direction:alternate-reverse; }
+  @keyframes hsGallop { from { rotate:-25deg; } to { rotate:25deg; } }
+  .sleigh .trail circle { animation: hsTwinkle 1s ease-in-out infinite alternate; } .sleigh .trail circle:nth-child(2n) { animation-delay:-.5s; }
+  @keyframes hsTwinkle { from { opacity:.2; } to { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) { .hero svg.sleigh, .sleigh * { animation:none !important; } .hero svg.sleigh { transform:translate(10px,4px); } }
+  .budget { display:inline-block; background:#fff; color:var(--deep); font-weight:600; font-size:13px; padding:5px 12px; border-radius:99px; }
+  .acts { margin:16px 20px 4px; }
+  .actsh { margin:0 0 10px; font-size:17px; font-weight:700; }
+  .tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .tiles button { border:0; border-radius:22px; padding:14px 14px 12px; background:var(--t1); text-align:left; cursor:pointer; display:flex; flex-direction:column; gap:2px; font-family:Poppins,sans-serif; color:var(--ink); min-height:132px; transition:transform .15s, box-shadow .15s; }
+  .tiles button:nth-child(4n+2) { background:var(--t2); } .tiles button:nth-child(4n+3) { background:var(--t3); } .tiles button:nth-child(4n+4) { background:var(--t4); }
+  .tiles button:active { transform:scale(.97); }
+  .tiles button.on { box-shadow:0 0 0 3px var(--coral), 0 8px 20px #f05a6a30; }
+  .tiles .ill { font-size:46px; line-height:1; align-self:center; margin:4px 0 10px; filter:drop-shadow(0 6px 6px #1f243020); animation:bob 3s ease-in-out infinite; }
+  .tiles button:nth-child(2n) .ill { animation-delay:-1.5s; }
+  @keyframes bob { 50% { transform:translateY(-5px) rotate(-4deg); } }
+  .tiles b { font-size:15px; font-weight:700; } .tiles small { font-size:12px; color:var(--soft); }
+  @media (prefers-reduced-motion: reduce) { .tiles .ill { animation:none; } }
+  main { padding:8px 20px 10px; }
+  .card { background:#fff; border-radius:24px; padding:18px 0 6px; margin-bottom:12px; }
+  .card + .card { border-top:1px solid var(--line); border-radius:0; }
+  h2 { margin:0 0 6px; font-size:19px; font-weight:700; }
+  label { display:block; font-weight:600; font-size:14px; margin:14px 0 6px; }
+  input[type=text], input[type=password], textarea { width:100%; padding:13px 16px; border:0; border-radius:16px; font:16px Poppins, sans-serif; background:var(--bg); color:var(--ink); }
+  input:focus, textarea:focus { outline:2px solid var(--coral); }
+  :focus-visible { outline:3px solid var(--coral); outline-offset:2px; }
+  textarea { min-height:84px; resize:vertical; }
+  .btn { display:inline-block; border:0; border-radius:99px; min-height:48px; padding:12px 22px; font:600 15px Poppins, sans-serif; cursor:pointer; background:linear-gradient(90deg,var(--coral),var(--coral2)); color:#fff; box-shadow:0 8px 20px #ef5a6440; }
+  .btn.red { background:#fff; color:var(--coral); border:2px solid var(--coral); box-shadow:none; }
+  .btn.ghost { background:#fff; color:var(--ink); border:1.5px solid var(--line); box-shadow:none; min-height:40px; padding:6px 14px; font-size:13px; }
+  .btn.wide { width:100%; margin-top:18px; } .btn:disabled { opacity:.45; cursor:not-allowed; box-shadow:none; }
+  .photo-pick { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .avatar { width:72px; height:72px; border-radius:50%; object-fit:cover; background:#ffffffb0; display:flex; align-items:center; justify-content:center; font-size:26px; flex:none; color:var(--coral); font-weight:700; }
+  .photo-pick .avatar { background:var(--bg); }
+  .list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .person { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:14px; border-radius:22px; border:0; background:var(--t1); text-align:left; }
+  .list > .person:nth-child(4n+2) { background:var(--t2); } .list > .person:nth-child(4n+3) { background:var(--t3); } .list > .person:nth-child(4n+4) { background:var(--t4); }
+  .person .avatar { align-self:center; width:84px; height:84px; margin:6px 0 2px; }
+  .person .info { width:100%; } .person .name { font-weight:700; font-size:16px; line-height:1.25; }
+  .person .desc { font-size:12px; color:var(--soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .person .btn.ghost { align-self:stretch; }
+  .person [data-x], #peopleList .person > button { position:absolute; top:8px; right:8px; min-height:32px; width:32px; padding:0; border-radius:50%; }
+  #pinList .person > button { position:static; width:auto; border-radius:99px; }
+  .pick { cursor:pointer; transition: transform .12s; width:100%; font:inherit; color:inherit; }
+  .pick:active { transform:scale(.97); }
+  .pick.done { opacity:.5; cursor:default; }
+  .tag { position:absolute; top:10px; right:10px; font-size:11px; padding:3px 9px; border-radius:99px; background:#fff; color:#2f8a5b; font-weight:600; }
+  .tag.mine { color:var(--deep); }
+  .msg { padding:11px 14px; border-radius:14px; margin-top:12px; font-weight:500; font-size:14px; }
+  .msg.err { background:#fde6e8; color:var(--deep); } .msg.ok { background:#e3f5ea; color:#2f8a5b; }
+  .muted { color:var(--soft); font-size:14px; }
+  .qr { text-align:center; } .qr img { width:min(260px,80%); background:#fff; border-radius:22px; padding:10px; box-shadow:0 10px 30px #1f24301a; }
+  .url { font-family: ui-monospace, monospace; background:var(--bg); padding:8px 12px; border-radius:10px; display:inline-block; margin-top:10px; word-break:break-all; font-size:13px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  .overlay { position:fixed; inset:0; background:linear-gradient(160deg,#f46b72,var(--coral) 55%,#e04452); display:flex; align-items:center; justify-content:center; z-index:10; padding:20px; }
+  #pinAsk { background:#1f2430b3; }
+  #pinAsk .card { border-radius:28px; padding:24px 22px; box-shadow:0 20px 50px #0004; }
+  .reveal { text-align:center; color:#fff; width:100%; max-width:400px; }
+  .reveal p { font-size:17px; } .reveal > div > .muted { color:#ffffffd9; }
+  .gift { font-size:120px; cursor:pointer; animation: wobble 1.2s ease-in-out infinite; user-select:none; filter:drop-shadow(0 16px 20px #0003); }
+  @keyframes wobble { 0%,100%{transform:rotate(-6deg)} 50%{transform:rotate(6deg) scale(1.05)} }
+  .result { background:#fff; color:var(--ink); border-radius:32px; padding:26px 22px; animation: pop .5s cubic-bezier(.2,1.6,.4,1); box-shadow:0 24px 60px #0003; }
+  @keyframes pop { from { transform:scale(.3); opacity:0 } to { transform:scale(1); opacity:1 } }
+  .result .big { width:180px; height:180px; border-radius:50%; object-fit:cover; margin:10px auto 14px; display:flex; align-items:center; justify-content:center; font-size:64px; background:var(--t3); color:var(--coral); font-weight:700; }
+  .result h3 { margin:0; font-size:28px; font-weight:700; color:var(--coral); }
+  .result .d { margin:10px 0 0; font-size:15px; color:#4a5060; white-space:pre-wrap; }
+  .result .btn { width:100%; }
+  footer { text-align:center; color:var(--soft); font-size:13px; padding:10px 20px 0; }
+  /* countdown welcome (story style) */
+  .joinpage { position:fixed; inset:0; z-index:19; background:var(--bg); overflow-y:auto; display:flex; justify-content:center; }
+  .joinpage .jwrap { width:100%; max-width:520px; min-height:100%; background:#fff; padding:0 0 30px; }
+  .jtop { position:relative; display:grid; grid-template-columns:96px minmax(0,1fr); gap:10px; align-items:end; padding:40px 20px 20px; background:linear-gradient(135deg,#e3f5e2,var(--mint) 60%,var(--mint2)); border-radius:0 0 30px 30px; overflow:hidden; }
+  .jtop .jsanta { position:relative; height:170px; margin-top:-60px; }
+  .jtop small { color:var(--coral); font-weight:600; } .jtop h2 { margin:2px 0 6px; font-size:24px; } .jtop p { margin:0; font-size:13px; color:#3d4a40; }
+  #joinSlot .card { margin:16px 20px; box-shadow:none; }
+  #joinSkip { display:block; width:calc(100% - 40px); margin:0 20px; }
+  .story { position:fixed; inset:0; z-index:20; display:flex; justify-content:center; background:#0b1f66; }
+  .story .frame { position:relative; width:100%; max-width:520px; height:100%; overflow:hidden; color:#fff;
+    background: radial-gradient(circle at 80% 110%, #9cc0ff 0, transparent 45%), radial-gradient(circle at 10% 90%, #c9dcff99 0, transparent 35%), linear-gradient(180deg,#2c5be0 0%,#3f74f0 55%,#7fa8ff 100%); }
+  .bars { position:absolute; top:14px; left:16px; right:16px; display:flex; gap:6px; z-index:3; }
+  .bars span { flex:1; height:3px; border-radius:3px; background:#ffffff55; overflow:hidden; }
+  .bars span i { display:block; height:100%; width:0; background:#fff; }
+  .bars span.done i { width:100%; } .bars span.now i { animation: fill 6s linear forwards; }
+  @keyframes fill { to { width:100%; } }
+  .x { position:absolute; top:28px; right:16px; z-index:4; width:36px; height:36px; border-radius:50%; border:0; background:#0d2a7a99; color:#fff; font-size:18px; cursor:pointer; }
+  .slide { position:absolute; inset:0; padding:70px 26px 40px; display:flex; flex-direction:column; opacity:0; transition:opacity .35s; pointer-events:none; }
+  .slide.on { opacity:1; pointer-events:auto; }
+  .slide h2 { color:#fff; font-size:clamp(26px,7vw,34px); line-height:1.15; margin:0 0 10px; max-width:15ch; }
+  .slide p { margin:0; max-width:32ch; opacity:.9; font-size:15px; }
+  .art { position:relative; flex:1; display:flex; align-items:center; justify-content:center; }
+  .art .em { font-size:clamp(130px,42vw,190px); filter:drop-shadow(0 24px 28px #0b1f6680); animation: float 4s ease-in-out infinite; }
+  @keyframes float { 50% { transform:translateY(-12px) rotate(-3deg); } }
+  .art .badge { position:absolute; right:14%; bottom:22%; width:64px; height:64px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; font-size:30px; box-shadow:0 10px 24px #0b1f6650; }
+  .spark { position:absolute; color:#fff; font-size:22px; opacity:.85; animation: tw 2.4s ease-in-out infinite; }
+  @keyframes tw { 50% { opacity:.2; transform:scale(.7); } }
+  .ball { position:absolute; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff,#dfe9ff); box-shadow:0 10px 20px #0b1f6633; }
+  .streak { position:absolute; height:12px; border-radius:6px; background:linear-gradient(90deg,#ffffff00,#ffffffaa); }
+  .count { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:18px; max-width:360px; }
+  .count div { background:#ffffff26; border:1px solid #ffffff40; border-radius:18px; padding:10px 4px; text-align:center; backdrop-filter:blur(4px); }
+  .count b { display:block; font-size:clamp(24px,7vw,32px); line-height:1.1; font-variant-numeric:tabular-nums; }
+  .count small { font-size:11px; opacity:.85; }
+  .slide .btn { margin-top:auto; background:#fff; color:#2c5be0; box-shadow:0 10px 24px #0b1f6640; position:relative; z-index:2; }
+  .tapzone { position:absolute; top:60px; bottom:110px; width:40%; z-index:1; }
+  .tapzone.l { left:0; } .tapzone.r { right:0; width:60%; }
+  .lockcard { background:linear-gradient(135deg,#2c5be0,#5b8cf5); color:#fff; border-radius:24px; padding:18px; margin:12px 0 4px; }
+  .ropesanta { position:absolute; pointer-events:none; }
+  .ropesanta svg { width:100%; height:100%; overflow:visible; display:block; }
+  .rs-swing { transform-box:view-box; transform-origin:66px -40px; animation: rsSwing 2.8s ease-in-out infinite alternate; }
+  .rs-legs { transform-box:view-box; transform-origin:56px 172px; animation: rsKick 1.4s ease-in-out infinite alternate; }
+  .rs-head { transform-box:view-box; transform-origin:42px 110px; animation: rsNod 2.8s ease-in-out infinite alternate; }
+  @keyframes rsSwing { from { transform:rotate(-9deg); } to { transform:rotate(9deg); } }
+  @keyframes rsKick { from { transform:rotate(-6deg); } to { transform:rotate(10deg); } }
+  @keyframes rsNod { from { transform:rotate(4deg); } to { transform:rotate(-5deg); } }
+  .lockcard { position:relative; padding-right:110px; overflow:visible; }
+  .lockcard .ropesanta { right:6px; top:-34px; width:96px; height:178px; }
+  .lockcard .count { margin-right:-92px; position:relative; z-index:1; }
+  .hero .herosanta { position:relative; z-index:1; height:210px; margin:-60px 0 -22px; align-self:start; }
+  .hero .herosanta svg { max-height:none; height:100%; }
+  .hero svg.herotree { position:absolute; z-index:0; right:8px; bottom:6px; width:78px; height:auto; max-height:none; }
+  .herotree .lights circle { animation: htBlink 1.6s ease-in-out infinite alternate; } .herotree .lights circle:nth-child(2n) { animation-delay:-.8s; } .herotree .l2 circle { animation-duration:1.1s; }
+  .herotree .star { transform-box:fill-box; transform-origin:center; animation: htStar 2.4s ease-in-out infinite; }
+  @keyframes htBlink { from { opacity:.35; } to { opacity:1; } }
+  @keyframes htStar { 50% { transform:scale(1.25) rotate(18deg); } }
+  @media (prefers-reduced-motion: reduce) { .herotree * { animation:none !important; } }
+  .slide .ropesanta { right:4%; top:0; width:120px; height:220px; }
+  @media (prefers-reduced-motion: reduce) { .rs-swing, .rs-legs, .rs-head { animation:none; } }
+  .lockcard h3 { margin:0 0 4px; font-size:18px; } .lockcard .count { margin-top:12px; }
+  .lockcard .count div { padding:8px 2px; } .lockcard .count b { font-size:22px; }
+  .cdbtn { margin-left:auto; border:0; background:var(--t1); color:#2c5be0; font:600 13px Poppins,sans-serif; padding:8px 12px; border-radius:99px; cursor:pointer; min-height:40px; }
+  @media (prefers-reduced-motion: reduce) { .art .em, .spark, .bars span.now i { animation:none; } .bars span.now i { width:100%; } }
+  /* ---- wish cards ---- */
+  .navy { --n1:#1f2a5e; --n2:#2a3a85; }
+  .chero { background:#1f2a5e; border-radius:28px; padding:12px; margin-top:6px; }
+  .chero .sc { border-radius:22px; }
+  .chero .panel { background:#e6e9f4; border-radius:22px; padding:18px; margin-top:12px; }
+  .chero .panel small { font-weight:600; font-size:12px; color:#1f2a5e; }
+  .chero .panel h2 { font-size:30px; line-height:1.08; color:#1f2a5e; margin:6px 0 8px; }
+  .chero .panel p { margin:0; color:#5b6180; font-size:14px; }
+  .steps { margin:14px 0 0; font-size:12px; font-weight:600; color:#1f2a5e; }
+  .btn.navy { background:#2a3a85; box-shadow:0 8px 20px #2a3a8540; }
+  .sc { position:relative; width:100%; aspect-ratio:4/5; overflow:hidden; container-type:inline-size; border-radius:20px; isolation:isolate; }
+  .sc > * { position:absolute; }
+  .sc .em { line-height:1; }
+  .sc-snow { background:linear-gradient(180deg,#14204f,#2a3f8f 70%,#5b79c9); }
+  .sc-sleigh { background:radial-gradient(circle at 70% 30%,#3a4fa6,#1a2260 60%,#0f153f); }
+  .sc-tree { background:radial-gradient(circle at 50% 40%,#1e6b4a,#0f3b2a 70%); }
+  .sc-candy { background:radial-gradient(circle at 50% 45%,#34479a,#24306b 70%); }
+  .sc-gifts { background:radial-gradient(circle at 50% 30%,#f2717a,#d93b48 70%); }
+  .sc-globe { background:linear-gradient(180deg,#bcd3ff,#7ea2f0); }
+  .flake { top:-8%; color:#fff; animation: snowfall linear infinite; opacity:.9; }
+  @keyframes snowfall { from { transform:translate(0,0) rotate(0); } to { transform:translate(8cqw,125cqw) rotate(240deg); } }
+  .moon { width:22cqw; height:22cqw; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fffbe6,#f3e2a0); box-shadow:0 0 40px #fff6c880; }
+  .town { left:0; right:0; bottom:0; width:100%; }
+  .star { color:#fff; animation: tw 2.2s ease-in-out infinite; }
+  .sleighgo { top:24%; left:0; font-size:13cqw; white-space:nowrap; animation: fly 7s linear infinite; filter:drop-shadow(0 4px 6px #0006); }
+  @keyframes fly { 0% { transform:translate(-70cqw,10cqw) rotate(-6deg); } 50% { transform:translate(35cqw,-6cqw) rotate(-10deg); } 100% { transform:translate(140cqw,8cqw) rotate(-4deg); } }
+  .treesvg { left:15%; width:70%; bottom:6%; }
+  .bulb { animation: blink 1.4s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity:.25; } }
+  .topstar { animation: pulse 1.8s ease-in-out infinite; transform-origin:50% 50%; transform-box:fill-box; }
+  @keyframes pulse { 50% { transform:scale(1.25); } }
+  .ring { border:1px solid #ffffff40; border-radius:50%; left:50%; top:46%; translate:-50% -50%; }
+  .ring.r2 { border-style:dashed; animation: spin 18s linear infinite; }
+  @keyframes spin { to { rotate:360deg; } }
+  .santa { left:50%; top:44%; translate:-50% -50%; font-size:34cqw; animation: hop 1.6s ease-in-out infinite; filter:drop-shadow(0 14px 10px #0005); }
+  @keyframes hop { 0%,100% { transform:translateY(0) rotate(-4deg); } 50% { transform:translateY(-8cqw) rotate(6deg); } }
+  .cane { width:30cqw; animation: sway 2.4s ease-in-out infinite; transform-origin:50% 100%; }
+  @keyframes sway { 50% { transform:rotate(14deg); } }
+  .shadow { left:25%; width:50%; height:5cqw; top:68%; border-radius:50%; background:#0004; filter:blur(3px); animation: shad 1.6s ease-in-out infinite; }
+  @keyframes shad { 50% { transform:scale(.75); opacity:.6; } }
+  .giftfall { top:-20%; font-size:12cqw; animation: giftdrop linear infinite; }
+  @keyframes giftdrop { from { transform:translateY(0) rotate(-20deg); } to { transform:translateY(150cqw) rotate(340deg); } }
+  .confetti { width:2cqw; height:3.4cqw; border-radius:1px; top:-6%; animation: snowfall linear infinite; }
+  .glass { left:14%; top:8%; width:72cqw; height:72cqw; border-radius:50%; overflow:hidden; background:radial-gradient(circle at 35% 30%,#ffffffcc,#dbe8ff55 40%,#6f93e0aa); box-shadow:inset 0 0 0 2cqw #ffffff70, 0 10px 30px #1f2a5e40; animation: shake 4s ease-in-out infinite; }
+  @keyframes shake { 0%,70%,100% { rotate:0deg; } 75% { rotate:-6deg; } 80% { rotate:6deg; } 85% { rotate:-4deg; } 90% { rotate:3deg; } }
+  .glass .flake { color:#fff; }
+  .globebase { left:24%; width:52%; top:76%; height:12cqw; border-radius:4cqw 4cqw 3cqw 3cqw; background:linear-gradient(180deg,#c93a46,#8f1f2a); }
+  .sc .polaroid { right:6%; top:6%; width:30cqw; background:#fff; padding:1.6cqw 1.6cqw 5cqw; rotate:6deg; box-shadow:0 8px 18px #0005; z-index:3; }
+  .sc .polaroid img { display:block; width:100%; aspect-ratio:1; object-fit:cover; position:static; }
+  .greet { left:0; right:0; bottom:0; padding:22cqw 6cqw 6cqw; z-index:4; text-align:center; color:#fff; font:400 clamp(20px,11cqw,64px)/1.15 Pacifico, "Brush Script MT", cursive;
+    background:linear-gradient(180deg,transparent,#0009); text-shadow:0 3px 12px #0008; }
+  .greet.long { font-size:clamp(16px,7.4cqw,44px); }
+  .scgrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  .scgrid button { border:3px solid transparent; border-radius:20px; padding:0; background:none; cursor:pointer; font:600 12px Poppins,sans-serif; color:#fff; text-align:center; }
+  .scgrid button.on { border-color:var(--gold); }
+  .scgrid button span { display:block; padding:6px 0 2px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { border:1.5px solid #ffffff40; background:#ffffff14; color:#fff; border-radius:99px; padding:8px 14px; font:500 14px Poppins,sans-serif; cursor:pointer; min-height:40px; display:inline-flex; align-items:center; gap:8px; }
+  .chip.on { background:#fff; color:#1f2a5e; border-color:#fff; }
+  .chip img, .chip i { width:24px; height:24px; border-radius:50%; object-fit:cover; background:#ffffff40; font-style:normal; font-size:12px; display:inline-flex; align-items:center; justify-content:center; }
+  .sheet { position:fixed; inset:0; z-index:15; background:#1f2a5e; color:#fff; overflow-y:auto; }
+  .sheet .in { max-width:520px; margin:0 auto; padding:18px 18px 40px; }
+  .sheet h2 { color:#fff; } .sheet label { color:#fff; } .sheet .muted { color:#c7cde6; }
+  .sheet input[type=text], .sheet textarea { background:#2a3a85; color:#fff; } .sheet input::placeholder, .sheet textarea::placeholder { color:#aab3dc; }
+  .sheethead { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .sheethead b { font-size:17px; } .sheethead .new { margin-left:auto; font-size:11px; font-weight:700; background:#2a3a85; padding:4px 10px; border-radius:99px; }
+  .back { border:0; background:#ffffff1a; color:#fff; width:40px; height:40px; border-radius:50%; font-size:18px; cursor:pointer; }
+  .wc { text-align:right; font-size:12px; color:#c7cde6; margin-top:4px; } .wc.over { color:#ffb3b8; font-weight:700; }
+  .viewnote { background:#fff; color:var(--ink); border-radius:22px; padding:18px; margin-top:12px; white-space:pre-wrap; font-size:15px; }
+  .viewmeta { display:flex; justify-content:space-between; gap:10px; font-size:13px; color:#c7cde6; margin-top:10px; flex-wrap:wrap; }
+  .wall { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+  .wall > div, .inboxlist > div { position:relative; } .wall button.open, .inboxlist button.open { display:block; border:0; padding:0; background:none; cursor:pointer; width:100%; text-align:left; font:inherit; color:inherit; }
+  .wall .sc .greet, .inboxlist .sc .greet { padding:16cqw 4cqw 4cqw; }
+  .wall .meta, .inboxlist .meta { font-size:12px; color:var(--soft); padding:6px 4px 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .wall .del { position:absolute; top:6px; left:6px; z-index:6; }
+  .inboxlist { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px; }
+  @media (prefers-reduced-motion: reduce) { .sc * { animation:none !important; } }
+  /* ---- party, quiz ---- */
+  .giftlink { display:block; margin-top:8px; border:0; background:var(--coral); color:#fff; font:600 13px Poppins,sans-serif; padding:6px 12px; border-radius:99px; cursor:pointer; }
+  .prize { margin:10px 0 4px; padding:10px 14px; border-radius:16px; background:linear-gradient(135deg,#fff3c4,#fde8dc); font-weight:600; font-size:14px; }
+  #quizPlay, #quizPlay *, #qReview, #qReview * { font-family:Poppins, "Noto Sans Malayalam", "Manjari", sans-serif !important; }
+  #quizPlay .opt, #qReview .opt { line-height:1.5; }
+  .glist { display:grid; gap:8px; margin-top:10px; }
+  .gi { display:flex; gap:12px; align-items:center; padding:10px 12px; border-radius:18px; background:var(--t1); }
+  .gi.t2 { background:var(--t2); } .gi.t3 { background:var(--t3); } .gi.t4 { background:var(--t4); }
+  .gi > span { font-size:28px; flex:none; } .gi b { display:block; font-size:14px; } .gi small { color:var(--soft); font-size:12px; }
+  .party { background:linear-gradient(135deg,#fde8dc,#fbe0e7); border-radius:26px; padding:20px; margin-top:6px; }
+  .party h2 { font-size:24px; margin:0 0 12px; }
+  .prow { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid #ffffff90; }
+  .prow:first-of-type { border-top:0; }
+  .prow .ic { width:44px; height:44px; flex:none; border-radius:14px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:22px; }
+  .prow small { display:block; color:var(--soft); font-size:12px; } .prow b { font-weight:600; }
+  .prow a { color:var(--coral); font-weight:600; }
+  .grid2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  @keyframes glow { 50% { box-shadow:0 0 18px #ef5a6480; } }
+  .qcard { background:var(--bg); border-radius:22px; padding:16px; margin-top:12px; }
+  .qcard .qn { font-size:12px; font-weight:600; color:var(--coral); } .qcard h3 { margin:4px 0 12px; font-size:17px; line-height:1.35; }
+  .opts { display:grid; gap:8px; }
+  .opt { border:2px solid transparent; background:#fff; border-radius:16px; padding:12px 14px; text-align:left; font:500 15px Poppins,sans-serif; cursor:pointer; color:var(--ink); min-height:48px; }
+  .opt.on { border-color:var(--coral); background:#fff4f4; } .opt.right { border-color:#2f8a5b; background:#e3f5ea; } .opt.wrong { border-color:var(--coral); background:#fde6e8; }
+  .qbar { height:8px; background:var(--bg); border-radius:8px; overflow:hidden; margin-top:12px; } .qbar i { display:block; height:100%; background:linear-gradient(90deg,var(--coral),var(--coral2)); width:0; transition:width .3s; }
+  .board { display:grid; gap:8px; margin-top:10px; }
+  .board > div { display:flex; align-items:center; gap:12px; background:var(--bg); border-radius:16px; padding:8px 12px; }
+  .board .rank { width:28px; font-weight:700; text-align:center; } .board .avatar { width:40px; height:40px; font-size:15px; }
+  .board .nm { flex:1; font-weight:600; } .board .sc2 { font-weight:700; color:var(--coral); }
+  .bigscore { font-size:46px; font-weight:700; color:var(--coral); text-align:center; margin:6px 0; }
+  .hidden { display:none !important; }
+  @media (prefers-reduced-motion: reduce) { .gift, .result { animation:none; } }
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top">
+  <div class="me">🎅</div>
+  <div><b>Welcome!</b><small>Our Secret Santa</small></div>
+  <button class="cdbtn" id="cdBtn">⏳ Countdown</button>
+</div>
+<section class="hero">
+  <svg class="sleigh" viewBox="0 0 220 80" aria-hidden="true">
+    <g class="trail" fill="#fff"><circle cx="6" cy="52" r="2"/><circle cx="18" cy="46" r="1.6"/><circle cx="30" cy="54" r="2.4"/><circle cx="12" cy="60" r="1.4"/></g>
+    <path d="M128 50 Q150 40 168 44 M128 50 Q170 52 196 40" stroke="#8a5a2b" stroke-width="1.4" fill="none"/>
+    <g class="deer d1" transform="translate(186 26)"><ellipse cx="10" cy="14" rx="12" ry="6" fill="#a86a3d"/><circle cx="23" cy="8" r="5" fill="#a86a3d"/><circle cx="28" cy="8" r="2.2" fill="#ef5a64"/><path d="M20 3 l-3-7 M17 -1 l-4-2 M23 3 l2-7 M24 -1 l4-2" stroke="#6b4423" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="legs" stroke="#6b4423" stroke-width="2" stroke-linecap="round"><path d="M2 18 l-3 7"/><path d="M6 19 l2 7"/><path d="M15 19 l-2 7"/><path d="M19 18 l4 6"/></g></g>
+    <g class="deer d2" transform="translate(152 32)"><ellipse cx="10" cy="14" rx="12" ry="6" fill="#bf7c4a"/><circle cx="23" cy="8" r="5" fill="#bf7c4a"/><circle cx="28" cy="8" r="1.8" fill="#3a2a20"/><path d="M20 3 l-3-7 M17 -1 l-4-2 M23 3 l2-7 M24 -1 l4-2" stroke="#6b4423" stroke-width="1.6" fill="none" stroke-linecap="round"/><g class="legs" stroke="#6b4423" stroke-width="2" stroke-linecap="round"><path d="M2 18 l-3 7"/><path d="M6 19 l2 7"/><path d="M15 19 l-2 7"/><path d="M19 18 l4 6"/></g></g>
+    <g transform="translate(46 18)">
+      <rect x="26" y="4" width="20" height="18" rx="3" fill="#2e8b57"/><rect x="34" y="4" width="4" height="18" fill="#e9b949"/>
+      <circle cx="58" cy="14" r="7" fill="#f6d2b8"/><path d="M50 12 q8 -14 18 -2 l-2 4 z" fill="#ef5a64"/><circle cx="51" cy="10" r="2.6" fill="#fff"/>
+      <path d="M52 17 q6 10 13 0 z" fill="#fff"/><rect x="50" y="20" width="16" height="14" rx="5" fill="#ef5a64"/>
+      <path d="M14 22 h70 q6 0 4 8 l-4 8 h-62 q-10 0 -12 -10 z" fill="#d83a48"/><path d="M14 22 h70" stroke="#e9b949" stroke-width="3"/>
+      <path d="M22 44 h68 q8 0 10 -8" stroke="#e9b949" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M32 38 v6 M70 38 v6" stroke="#e9b949" stroke-width="2.4"/>
+    </g>
+  </svg>
+  <div>
+    <h1>Christmas 2026 <span>@Dortmund</span></h1>
+    <p>Add yourself, draw your secret Christmas friend and surprise them with a gift.</p>
+    <span class="budget" id="budget">Budget</span>
+    <button type="button" class="giftlink" id="giftLink">💡 Gift ideas</button>
+  </div>
+  <div class="ropesanta herosanta" data-santa></div>
+  <svg class="herotree" viewBox="0 0 140 180" aria-hidden="true">
+    <ellipse cx="70" cy="170" rx="46" ry="8" fill="#8fc79a"/>
+    <path fill="#e9b949" d="M52 166h36l-6-10H58z"/>
+    <rect x="64" y="140" width="12" height="18" fill="#8a5a2b"/>
+    <path fill="#2e8b57" d="M70 14 104 62H88l26 38H96l26 42H18l26-42H26l26-38H36z"/>
+    <path fill="#3fa76a" d="M70 14 104 62H88l26 38H96l26 42H70z" opacity=".6"/>
+    <path class="star" fill="#e9b949" d="m70 2 4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/>
+    <g class="lights" fill="#ef5a64"><circle cx="58" cy="56" r="4"/><circle cx="86" cy="92" r="4"/><circle cx="48" cy="118" r="4"/><circle cx="98" cy="130" r="4"/></g>
+    <g class="lights l2" fill="#fff"><circle cx="80" cy="44" r="3"/><circle cx="60" cy="86" r="3"/><circle cx="74" cy="120" r="3"/><circle cx="34" cy="136" r="3"/></g>
+    <g transform="translate(96 132)"><rect width="30" height="26" rx="4" fill="#ef5a64"/><rect x="12" width="6" height="26" fill="#e9b949"/><rect y="9" width="30" height="6" fill="#e9b949"/></g>
+  </svg>
+</section>
+<div class="acts">
+  <h3 class="actsh">Choose an activity :</h3>
+  <div class="tiles">
+    <button type="button" data-tab="draw" class="on"><span class="ill">🎁</span><b>Christmas friend</b><small>Draw your person</small></button>
+    <button type="button" data-tab="gifts"><span class="ill">🛍️</span><b>Gift ideas</b><small>€10–€15, for anyone</small></button>
+    <button type="button" data-tab="party"><span class="ill">🥂</span><b>Party</b><small>When & where</small></button>
+    <button type="button" data-tab="quiz"><span class="ill">🧠</span><b>Quiz</b><small>Top score wins a gift</small></button>
+    <button type="button" data-tab="cards"><span class="ill">💌</span><b>Wish cards</b><small>Frohe Weihnachten!</small></button>
+    <button type="button" data-tab="people"><span class="ill">⛄</span><b>People</b><small>Join with a photo</small></button>
+    <button type="button" data-tab="host" id="hostTab" class="hidden"><span class="ill">🔑</span><b>Host</b><small>Start the draw</small></button>
+  </div>
+</div>
+<main>
+  <!-- DRAW -->
+  <section id="tab-draw">
+    <div class="card">
+      <h2>Choose your Christmas friend</h2>
+      <div class="lockcard hidden" id="lockCard"><div class="ropesanta" data-santa></div><h3>🔒 Opens on <span id="lockDate"></span></h3><div>You can join now. Your Christmas friend is revealed when the countdown ends.</div><div class="count" data-cd></div></div>
+      <p class="muted" id="drawHint"></p>
+      <div class="list" id="drawList"></div>
+      <div id="drawMsg"></div>
+    </div>
+  </section>
+
+  <!-- PARTICIPANTS -->
+  <section id="tab-gifts" class="hidden">
+    <div class="card"><h2>Gift ideas 🛍️</h2><p class="muted">Not sure what to buy? These work for anyone, whatever their gender, and usually cost between €10 and €15. Your Christmas friend's description is the best hint, so check it first.</p></div>
+    <div class="card gcat"><h2>☕ Cosy</h2><div class="glist"><div class="gi t1"><span>🧦</span><div><b>Fun Christmas socks</b><small>Cosy, funny patterns, one size fits most</small></div></div><div class="gi t1"><span>🍫</span><div><b>Chocolate box</b><small>Lindt, Ritter Sport or a local Dortmund chocolatier</small></div></div><div class="gi t1"><span>☕</span><div><b>Mug with tea or cocoa</b><small>Add a pack of good tea or hot chocolate</small></div></div><div class="gi t1"><span>🕯️</span><div><b>Scented candle</b><small>Cinnamon, vanilla or winter forest</small></div></div><div class="gi t1"><span>🧣</span><div><b>Fleece blanket or beanie</b><small>Warm and useful all winter</small></div></div></div></div>
+    <div class="card gcat"><h2>🎲 Fun</h2><div class="glist"><div class="gi t2"><span>🃏</span><div><b>Card or party game</b><small>Exploding Kittens, UNO, Codenames Duet, Wizard</small></div></div><div class="gi t2"><span>🧩</span><div><b>Puzzle or brain teaser</b><small>A 500-piece puzzle or a metal puzzle</small></div></div><div class="gi t2"><span>📸</span><div><b>Photo prints or mini album</b><small>Print fun photos of the group</small></div></div><div class="gi t2"><span>🎟️</span><div><b>Voucher</b><small>Cinema, café, Glühwein or ice skating</small></div></div></div></div>
+    <div class="card gcat"><h2>🎧 Useful</h2><div class="glist"><div class="gi t3"><span>🔋</span><div><b>Power bank</b><small>Small 5000 mAh ones are around €15</small></div></div><div class="gi t3"><span>🎧</span><div><b>Cable organiser or phone stand</b><small>Tidy desk, happy friend</small></div></div><div class="gi t3"><span>🧴</span><div><b>Hand cream and lip balm set</b><small>Unscented options suit everyone</small></div></div><div class="gi t3"><span>🌱</span><div><b>Small plant or succulent</b><small>Easy to keep alive</small></div></div><div class="gi t3"><span>🍶</span><div><b>Insulated bottle or travel mug</b><small>Keeps Glühwein hot on the market</small></div></div></div></div>
+    <div class="card gcat"><h2>🍳 Tasty</h2><div class="glist"><div class="gi t4"><span>🌶️</span><div><b>Hot sauce or spice set</b><small>For people who love cooking</small></div></div><div class="gi t4"><span>🍪</span><div><b>Christmas cookies</b><small>Homemade Plätzchen or Lebkuchen in a nice tin</small></div></div><div class="gi t4"><span>🍷</span><div><b>Mulled wine kit</b><small>A bottle of Glühwein plus spices and a mug</small></div></div><div class="gi t4"><span>📒</span><div><b>Notebook and nice pen</b><small>For plans, doodles or a diary</small></div></div></div></div>
+  </section>
+  <section id="tab-party" class="hidden">
+    <div class="party">
+      <h2 id="pTitle">Christmas party</h2>
+      <div class="prow"><span class="ic">📅</span><div><small>When</small><b id="pWhen">To be announced</b></div></div>
+      <div class="prow"><span class="ic">📍</span><div><small>Where</small><b id="pWhere">To be announced</b> <div id="pMap"></div></div></div>
+      <div class="prow" id="pNotesRow"><span class="ic">📝</span><div><small>Good to know</small><div id="pNotes" style="white-space:pre-wrap"></div></div></div>
+    </div>
+    <div class="card hidden" id="partyEdit">
+      <h2>Edit party info</h2>
+      <p class="muted">Only you, the host, can change this.</p>
+      <label for="peTitle">Title</label><input type="text" id="peTitle" maxlength="80" placeholder="Christmas party">
+      <div class="grid2"><div><label for="peDate">Date</label><input type="text" id="peDate" placeholder="2026-12-24"></div><div><label for="peTime">Time</label><input type="text" id="peTime" placeholder="18:00"></div></div>
+      <label for="pePlace">Place or address</label><input type="text" id="pePlace" maxlength="120" placeholder="Street 1, 44137 Dortmund">
+      <label for="peNotes">Notes</label><textarea id="peNotes" maxlength="600" placeholder="Dress code: ugly Christmas sweater!"></textarea>
+      <button class="btn wide" type="button" id="peSave">Save party info</button>
+      <div id="peMsg"></div>
+    </div>
+  </section>
+  <section id="tab-quiz" class="hidden">
+    <div class="card" id="quizStart">
+      <h2>Christmas quiz</h2>
+      <p class="muted">15 random questions about Christmas in Germany, Christmas in Kerala and the birth of Jesus. Kerala and Bible questions are in Malayalam (മലയാളം). Everyone gets a different mix. One try each, so pick your name and play with your PIN at the end.</p>
+      <div class="prize">🏆 The top scorer wins a gift at the party!</div>
+      <label for="quizWho">Who is playing?</label>
+      <select id="quizWho" style="width:100%;min-height:48px;border-radius:16px;border:0;background:var(--bg);font:16px Poppins,sans-serif;padding:0 12px"></select>
+      <button class="btn wide" type="button" id="quizGo">Start the quiz</button>
+      <div id="quizMsg"></div>
+    </div>
+    <div class="card hidden" id="quizPlay">
+      <div class="qbar"><i id="qBar"></i></div>
+      <div class="qcard"><div class="qn" id="qNum"></div><h3 id="qText"></h3><div class="opts" id="qOpts"></div></div>
+      <div class="row" style="margin-top:12px"><button class="btn ghost" type="button" id="qPrev">Back</button><button class="btn" type="button" id="qNext" style="flex:1">Next</button></div>
+      <div id="qMsg"></div>
+    </div>
+    <div class="card hidden" id="quizDone">
+      <h2 style="text-align:center">Your score</h2>
+      <div class="bigscore" id="qScore"></div>
+      <div id="qReview"></div>
+      <button class="btn ghost wide" type="button" id="qAgain">Back to the quiz</button>
+    </div>
+    <div class="card">
+      <h2>Leaderboard</h2>
+      <p class="muted" style="margin-top:0">🎁 Highest score wins a gift!</p>
+      <div class="board" id="board"></div>
+      <button class="btn ghost hidden" type="button" id="quizReset" style="margin-top:10px">Reset quiz scores (host)</button>
+    </div>
+  </section>
+  <section id="tab-cards" class="hidden">
+    <div class="chero">
+      <div id="heroScene"></div>
+      <div class="panel">
+        <small>Festive motion cards</small>
+        <h2>Send a moving Christmas card</h2>
+        <p>Choose an animated scene, a German greeting and write a note to a friend or to everyone.</p>
+        <div class="steps">Choose a scene · Add a greeting · Write your wish</div>
+        <button class="btn navy wide" type="button" id="makeBtn">Choose a scene</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Cards for you</h2>
+      <p class="muted">Cards sent only to you open with your secret PIN.</p>
+      <button class="btn ghost" type="button" id="inboxBtn" style="margin-top:6px">Open my cards</button>
+      <div id="inboxMsg"></div>
+      <div class="inboxlist" id="inboxList"></div>
+    </div>
+    <div class="card">
+      <h2>Cards for everyone</h2>
+      <div class="wall" id="wall"></div>
+    </div>
+  </section>
+  <section id="tab-people" class="hidden">
+    <div class="card" id="addCard">
+      <h2>Add a participant</h2>
+      <form id="addForm">
+        <label>Photo</label>
+        <div class="photo-pick">
+          <div class="avatar" id="preview">📷</div>
+          <input type="file" id="photo" accept="image/*">
+        </div>
+        <label for="name">Name</label>
+        <input type="text" id="name" maxlength="40" placeholder="e.g. Maria" required>
+        <label for="desc">A little about them (likes, hobbies, gift ideas)</label>
+        <textarea id="desc" maxlength="300" placeholder="Loves dark chocolate, reads fantasy books, always cold 🧣"></textarea>
+        <label for="newpin">Secret PIN (4 to 8 digits)</label>
+        <input type="password" id="newpin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="Only you should know it">
+        <p class="muted" style="margin:6px 0 0">You'll need this PIN to draw and to see your Christmas friend again, so nobody else can draw as you. If someone else is adding you, type it in yourself.</p>
+        <button class="btn wide" type="submit" id="addBtn">Add to the list</button>
+        <div id="addMsg"></div>
+      </form>
+    </div>
+    <div class="card hidden" id="lockedCard">
+      <h2>The draw has started 🎉</h2>
+      <p class="muted">New people can't join now. The host can reset the draw to add more.</p>
+    </div>
+    <div class="card">
+      <h2>Everyone in (<span id="count">0</span>)</h2>
+      <div class="list" id="peopleList"></div>
+    </div>
+  </section>
+
+  <!-- HOST -->
+  <section id="tab-host" class="hidden">
+    <div class="card" id="pinCard">
+      <h2>Host login</h2>
+      <p class="muted">Only the person running the draw needs this.</p>
+      <label for="pin">Host PIN</label>
+      <input type="text" id="pin" inputmode="numeric" autocomplete="off">
+      <button class="btn wide" type="button" id="pinBtn">Log in as host</button>
+      <div id="pinMsg"></div>
+    </div>
+    <div id="hostOnly">
+    <div class="card qr">
+      <h2>Scan to join 📱</h2>
+      <img src="/qr.svg" alt="QR code">
+      <div><span class="url" id="url"></span></div>
+      <p class="muted" id="wifiNote">Phones must be on the same Wi-Fi as this computer.</p>
+    </div>
+    <div class="card">
+      <h2>Run the draw</h2>
+      <p class="muted" id="hostStatus"></p>
+      <div class="row">
+        <button class="btn" id="startBtn">🎲 Start the draw</button>
+        <button class="btn red" id="resetBtn">↺ Reset draw</button>
+      </div>
+      <p class="muted">Starting secretly pairs everyone (nobody gets themselves). Nobody, not even the host, can see the pairs. Reset throws the pairs away so you can add or remove people and draw again.</p>
+      <div id="hostMsg"></div>
+    </div>
+    <div class="card">
+      <h2>Forgotten PINs</h2>
+      <p class="muted">Resetting a PIN lets that person choose a new one the next time they tap their name. It never shows you who they drew.</p>
+      <div class="list" id="pinList"></div>
+    </div>
+    </div>
+  </section>
+</main>
+<footer>Christmas 2026 @Dortmund · Gifts between €10 and €15 · Keep it secret!</footer>
+</div>
+
+<div class="joinpage hidden" id="joinPage" aria-label="Join">
+  <div class="jwrap">
+    <div class="jtop"><div class="ropesanta jsanta" data-santa></div><div><small>Christmas 2026 @Dortmund</small><h2>Join the Secret Santa</h2><p>Add yourself with a photo, your name and a few gift ideas. It takes one minute.</p></div></div>
+    <div id="joinSlot"></div>
+    <button class="btn ghost wide" type="button" id="joinSkip">I'm already on the list</button>
+  </div>
+</div>
+<div class="story hidden" id="story" aria-label="Countdown welcome">
+  <div class="frame">
+    <div class="bars" id="bars"></div>
+    <button class="x" id="storyX" aria-label="Close">✕</button>
+    <div class="tapzone l" id="tapL"></div><div class="tapzone r" id="tapR"></div>
+    <div class="slide">
+      <h2>Christmas 2026 @Dortmund</h2>
+      <div class="ropesanta" data-santa></div>
+      <p id="cdLead">Your Christmas friend is revealed soon. Let's start the countdown together, shall we?</p>
+      <div class="count" data-cd></div>
+      <div class="art"><span class="ball" style="width:70px;height:70px;left:4%;top:18%"></span><span class="ball" style="width:34px;height:34px;right:10%;top:8%"></span><span class="streak" style="width:120px;left:-20px;bottom:30%"></span><span class="spark" style="left:20%;bottom:20%">✦</span><span class="spark" style="right:22%;top:30%;animation-delay:.8s">✦</span><span class="em">🎁</span></div>
+    </div>
+    <div class="slide">
+      <h2>Join the circle</h2>
+      <p>Add yourself with a photo, your name and a few gift wishes, so your Secret Santa knows what makes you smile.</p>
+      <div class="art"><span class="ball" style="width:56px;height:56px;right:8%;top:14%"></span><span class="streak" style="width:140px;right:-30px;top:40%"></span><span class="spark" style="left:16%;top:20%">✦</span><span class="spark" style="right:18%;bottom:24%;animation-delay:1s">✦</span><span class="em">🎅</span><span class="badge">⭐</span></div>
+    </div>
+    <div class="slide">
+      <h2>Gifts from €10 to €15</h2>
+      <p>Small budget, big smiles. Something thoughtful beats something expensive.</p>
+      <div class="art"><span class="ball" style="width:80px;height:80px;left:-10px;bottom:16%"></span><span class="streak" style="width:120px;left:10%;top:22%"></span><span class="spark" style="right:14%;top:16%">✦</span><span class="spark" style="left:26%;bottom:30%;animation-delay:.5s">✦</span><span class="em">🛷</span></div>
+    </div>
+    <div class="slide">
+      <h2>Keep your PIN secret</h2>
+      <p>Only your PIN opens your Christmas friend, so nobody can peek or draw as you.</p>
+      <div class="art"><span class="ball" style="width:46px;height:46px;left:10%;top:12%"></span><span class="spark" style="right:20%;top:24%">✦</span><span class="spark" style="left:18%;bottom:26%;animation-delay:.9s">✦</span><span class="em">🧦</span><span class="badge">🤫</span></div>
+    </div>
+    <div class="slide">
+      <h2 id="lastTitle">Opens on 20 December</h2>
+      <p id="lastLead">Come back then, tap your name, type your PIN and unwrap your Christmas friend.</p>
+      <div class="count" data-cd></div>
+      <div class="art"><span class="ball" style="width:60px;height:60px;right:6%;top:10%"></span><span class="streak" style="width:150px;left:-30px;top:46%"></span><span class="spark" style="left:22%;top:18%">✦</span><span class="spark" style="right:24%;bottom:22%;animation-delay:.7s">✦</span><span class="em">🕯️</span><span class="badge">🔥</span></div>
+      <button class="btn" id="storyGo">Let's go</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet hidden" id="maker">
+  <div class="in">
+    <div class="sheethead"><button class="back" type="button" id="makerBack" aria-label="Back">‹</button><b id="makerTitle">Choose a scene</b><span class="new">NEW</span></div>
+    <div id="mk1">
+      <div class="scgrid" id="sceneGrid"></div>
+      <button class="btn wide" type="button" id="mkNext">Add a greeting</button>
+    </div>
+    <div id="mk2" class="hidden">
+      <div id="mkPreview"></div>
+      <label>German greeting</label>
+      <div class="chips" id="greetChips"></div>
+      <label>For</label>
+      <div class="chips" id="toChips"></div>
+      <label for="mkFrom">From</label>
+      <input type="text" id="mkFrom" maxlength="40" placeholder="Your name, or leave empty for &quot;Your Secret Santa&quot;">
+      <label for="mkPhoto">Add a picture (optional), e.g. you with your friend</label>
+      <input type="file" id="mkPhoto" accept="image/*">
+      <button class="btn ghost hidden" type="button" id="mkPhotoX" style="margin-top:8px">Remove picture</button>
+      <label for="mkNote">Your wish (up to 200 words)</label>
+      <textarea id="mkNote" maxlength="2000" placeholder="Liebe Maria, thank you for a wonderful year..."></textarea>
+      <div class="wc" id="mkWc">0 / 200 words</div>
+      <button class="btn wide" type="button" id="mkSend">Send card</button>
+      <div id="mkMsg"></div>
+    </div>
+  </div>
+</div>
+<div class="sheet hidden" id="viewer">
+  <div class="in">
+    <div class="sheethead"><button class="back" type="button" id="viewerBack" aria-label="Close">‹</button><b id="viewerTitle">Your card</b></div>
+    <div id="viewScene"></div>
+    <div class="viewnote" id="viewNote"></div>
+    <div class="viewmeta"><span id="viewFrom"></span><span id="viewTo"></span></div>
+  </div>
+</div>
+<div class="overlay hidden" id="pinAsk">
+  <div class="card" style="max-width:360px;width:100%">
+    <h2 id="pinTitle"></h2>
+    <p class="muted" id="pinHelp"></p>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="8" autocomplete="off">
+    <div id="pinErr"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn ghost" type="button" id="pinCancel">Cancel</button>
+      <button class="btn" type="button" id="pinOk">Open my gift</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="overlay">
+  <div class="reveal">
+    <div id="stage1">
+      <p style="font-size:1.2rem">Hi <b id="youName"></b>! Tap the gift to reveal your Christmas friend</p>
+      <div class="gift" id="gift">🎁</div>
+      <p class="muted">Make sure nobody is looking 👀</p>
+    </div>
+    <div id="stage2" class="hidden">
+      <div class="result">
+        <div class="muted">Your Christmas friend is</div>
+        <div id="fPhoto"></div>
+        <h3 id="fName"></h3>
+        <p class="d" id="fDesc"></p>
+        <p class="muted" style="margin-top:14px">Budget <b id="fBudget"></b> · Keep it secret! 🤫</p>
+        <button class="btn wide" id="closeBtn">Got it, hide it</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let S = null, photoData = null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const initials = n => esc(n.trim().split(/\s+/).map(w => w[0]).slice(0,2).join("").toUpperCase());
+const avatar = (p, cls="avatar") => p.photo ? `<img class="${cls}" src="${p.photo}" alt="">` : `<div class="${cls}">${initials(p.name)}</div>`;
+const msg = (el, text, ok) => { $(el).innerHTML = text ? `<div class="msg ${ok?'ok':'err'}">${esc(text)}</div>` : ""; };
+
+const getPin = () => { try { return localStorage.getItem("hostPin") || ""; } catch (e) { return ""; } };
+async function api(path, body) {
+  const headers = {"X-Host-Pin": getPin()};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  const r = await fetch(path, body === undefined ? {headers} : {method:"POST", headers, body:JSON.stringify(body)});
+  const j = await r.json().catch(() => ({error:"Server error"}));
+  if (!r.ok) throw new Error(j.error || "Something went wrong");
+  return j;
+}
+
+document.querySelectorAll(".tiles button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tiles button").forEach(x => x.classList.toggle("on", x === b));
+  ["draw","gifts","party","quiz","cards","people","host"].forEach(t => $("#tab-"+t).classList.toggle("hidden", t !== b.dataset.tab));
+  $("#tab-"+b.dataset.tab).scrollIntoView({ behavior:"smooth", block:"start" });
+});
+
+async function refresh() {
+  try { S = await api("/api/state"); } catch (e) { return; }
+  if (S.now) off = S.now - Date.now();
+  openAt = S.openAt || null; tick();
+  if (!loadExtras.once) { loadExtras.once = true; loadExtras(); }
+  if (!storyShown) { storyShown = true; let seen = null; try { seen = sessionStorage.getItem("seenStory"); } catch (e) {} if (!seen) { storyAuto = true; openStory(); } else landing(); }
+  $("#budget").textContent = "Gift budget: " + S.budget;
+  $("#hostTab").classList.toggle("hidden", !S.isHost && !S.needPin);
+  $("#pinCard").classList.toggle("hidden", S.isHost);
+  $("#hostOnly").classList.toggle("hidden", !S.isHost);
+  $("#wifiNote").classList.toggle("hidden", S.needPin);
+  $("#url").textContent = S.url;
+  $("#count").textContent = S.participants.length;
+  $("#addCard").classList.toggle("hidden", S.started);
+  $("#lockedCard").classList.toggle("hidden", !S.started);
+
+  $("#peopleList").innerHTML = S.participants.map(p => `
+    <div class="person">${avatar(p)}
+      <div class="info"><div class="name">${esc(p.name)}</div><div class="desc">${esc(p.desc) || "&nbsp;"}</div></div>
+      ${S.isHost && !S.started ? `<button class="btn ghost" onclick="del('${p.id}','${esc(p.name).replace(/'/g,"")}')">✕</button>` : ""}
+    </div>`).join("") || `<p class="muted">Nobody yet. Add the first person!</p>`;
+
+  const left = S.participants.filter(p => !p.drawn).length;
+  $("#drawHint").textContent = !S.started
+    ? (S.participants.length ? "Waiting for the host to start the draw. Meanwhile, make sure everyone is on the Participants list." : "No participants yet. Tap People to add everyone.")
+    : `Tap your own name to find out who you are buying a gift for. ${left} of ${S.participants.length} still to draw.`;
+  $("#drawList").innerHTML = S.started ? S.participants.map(p => {
+    const tag = p.locked ? '<span class="tag mine">Locked</span>' : !p.hasPin ? '<span class="tag mine">Set a new PIN</span>' : p.drawn ? '<span class="tag">✓ drawn</span>' : '';
+    return `<button class="person pick" onclick="draw('${p.id}')">
+      ${avatar(p)}<div class="info"><div class="name">${esc(p.name)}</div></div>${tag}
+    </button>`;
+  }).join("") : "";
+
+  if (S.isHost) {
+    $("#pinList").innerHTML = S.participants.map(p => `<div class="person">${avatar(p)}
+      <div class="info"><div class="name">${esc(p.name)}</div><div class="desc">${p.locked ? "Locked after wrong PINs" : p.hasPin ? "Has a PIN" : "Will choose a new PIN"}</div></div>
+      <button class="btn ghost" onclick="resetPin('${p.id}')">Reset PIN</button></div>`).join("") || `<p class="muted">Nobody yet.</p>`;
+    const n = S.participants.length, d = S.participants.filter(p => p.drawn).length;
+    $("#hostStatus").textContent = S.started ? `Draw is running: ${d} of ${n} people have drawn.` : `${n} participant(s). You need at least 3 to start.`;
+    $("#startBtn").disabled = S.started || n < 3;
+    $("#resetBtn").disabled = !S.started;
+  }
+}
+
+window.draw = async id => {
+  const p = S.participants.find(x => x.id === id);
+  if (!p) return;
+  if (!isOpen()) return msg("#drawMsg", `Patience! Your Christmas friend is revealed on ${openLabel()}. 🎄`);
+  if (p.locked) return msg("#drawMsg", `Too many wrong PINs for ${p.name}. Ask the host to reset the PIN.`);
+  msg("#drawMsg", "");
+  const pin = await askPin(p);
+  if (pin === null) return;
+  try {
+    const r = await api("/api/draw", {id, pin});
+    $("#pinAsk").classList.add("hidden");
+    $("#youName").textContent = r.you;
+    const f = r.friend;
+    $("#fPhoto").innerHTML = f.photo ? `<img class="big" src="${f.photo}" alt="">` : `<div class="big">${initials(f.name)}</div>`;
+    $("#fName").textContent = f.name;
+    $("#fDesc").textContent = f.desc || "";
+    $("#fBudget").textContent = S.budget;
+    $("#stage1").classList.remove("hidden"); $("#stage2").classList.add("hidden");
+    $("#overlay").classList.remove("hidden");
+    refresh();
+  } catch (e) { $("#pinAsk").classList.add("hidden"); msg("#drawMsg", e.message); refresh(); }
+};
+function askPin(p) {
+  return new Promise(res => {
+    $("#pinTitle").textContent = p.hasPin ? `Hi ${p.name}!` : `${p.name}, choose a new PIN`;
+    $("#pinHelp").textContent = p.hasPin ? `Type your secret PIN to see your Christmas friend. Not ${p.name}? Please cancel.` : "Your PIN was reset. Pick a new one with 4 to 8 digits and remember it.";
+    $("#pinInput").value = ""; $("#pinErr").innerHTML = "";
+    $("#pinAsk").classList.remove("hidden"); $("#pinInput").focus();
+    const done = v => { $("#pinOk").onclick = $("#pinCancel").onclick = $("#pinInput").onkeydown = null; if (v === null) $("#pinAsk").classList.add("hidden"); res(v); };
+    $("#pinOk").onclick = () => { const v = $("#pinInput").value.trim(); if (!/^\d{4,8}$/.test(v)) { msg("#pinErr", "The PIN is 4 to 8 digits."); return; } $("#pinOk").disabled = true; done(v); setTimeout(() => $("#pinOk").disabled = false, 800); };
+    $("#pinCancel").onclick = () => done(null);
+    $("#pinInput").onkeydown = e => { if (e.key === "Enter") $("#pinOk").click(); };
+  });
+}
+window.resetPin = async id => {
+  const p = S.participants.find(x => x.id === id);
+  if (!p || !confirm(`Reset ${p.name}'s PIN? They will choose a new one next time they tap their name.`)) return;
+  try { await api(`/api/participants/${id}/resetpin`, {}); msg("#hostMsg", `${p.name}'s PIN was reset.`, true); refresh(); } catch (e) { msg("#hostMsg", e.message); }
+};
+$("#gift").onclick = () => { $("#stage1").classList.add("hidden"); $("#stage2").classList.remove("hidden"); };
+$("#closeBtn").onclick = () => $("#overlay").classList.add("hidden");
+
+window.del = async (id, name) => {
+  if (!confirm(`Remove ${name}?`)) return;
+  try { await api(`/api/participants/${id}/delete`, {}); refresh(); } catch (e) { alert(e.message); }
+};
+
+// Shrink photos on the phone before upload (max 700px, JPEG).
+$("#photo").onchange = e => {
+  const file = e.target.files[0]; if (!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const max = 700, k = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    photoData = c.toDataURL("image/jpeg", 0.85);
+    $("#preview").outerHTML = `<img class="avatar" id="preview" src="${photoData}">`;
+    URL.revokeObjectURL(img.src);
+  };
+  img.onerror = () => msg("#addMsg", "Couldn't read that photo. Try a JPG or PNG.");
+  img.src = URL.createObjectURL(file);
+};
+
+$("#addForm").onsubmit = async e => {
+  e.preventDefault();
+  $("#addBtn").disabled = true;
+  try {
+    const p = await api("/api/participants", {name: $("#name").value, desc: $("#desc").value, pin: $("#newpin").value, photo: photoData});
+    msg("#addMsg", `${p.name} is in! 🎉`, true); if (!$("#joinPage").classList.contains("hidden")) setTimeout(() => closeJoin("draw"), 1400);
+    e.target.reset(); photoData = null;
+    $("#preview").outerHTML = `<div class="avatar" id="preview">📷</div>`;
+    refresh();
+  } catch (err) { msg("#addMsg", err.message); }
+  $("#addBtn").disabled = false;
+};
+
+$("#startBtn").onclick = async () => {
+  if (!confirm("Start the draw? Nobody can be added after this (unless you reset).")) return;
+  try { await api("/api/start", {}); msg("#hostMsg", "The draw has started! Everyone can now pick their name.", true); refresh(); }
+  catch (e) { msg("#hostMsg", e.message); }
+};
+$("#resetBtn").onclick = async () => {
+  if (!confirm("Reset the draw? All pairs are thrown away and everyone must draw again.")) return;
+  try { await api("/api/reset", {}); msg("#hostMsg", "Draw reset.", true); refresh(); }
+  catch (e) { msg("#hostMsg", e.message); }
+};
+
+$("#pinBtn").onclick = async () => {
+  try { localStorage.setItem("hostPin", $("#pin").value.trim()); } catch (e) {}
+  const r = await api("/api/hostcheck", {}).catch(() => ({ok:false}));
+  msg("#pinMsg", r.ok ? "" : "That PIN is not right.");
+  refresh();
+};
+
+// ---- countdown welcome ----
+let off = 0, openAt = null, slide = 0, timer = null;
+const slides = [...document.querySelectorAll(".slide")];
+$("#bars").innerHTML = slides.map(() => "<span><i></i></span>").join("");
+const isOpen = () => !openAt || Date.now() + off >= openAt;
+const parts = () => { let t = Math.max(0, openAt - Date.now() - off) / 1000; const d = Math.floor(t / 86400); t -= d * 86400; const h = Math.floor(t / 3600); t -= h * 3600; return [d, h, Math.floor(t / 60), Math.floor(t % 60)]; };
+const openLabel = () => openAt ? new Date(openAt).toLocaleDateString("en-GB", {day:"numeric", month:"long", timeZone:"Europe/Berlin"}) : "";
+function tick() {
+  const html = openAt && !isOpen() ? parts().map((v, i) => `<div><b>${String(v).padStart(2, "0")}</b><small>${["days","hours","min","sec"][i]}</small></div>`).join("") : "";
+  document.querySelectorAll("[data-cd]").forEach(el => { el.innerHTML = html; el.classList.toggle("hidden", !html); });
+  const open = isOpen();
+  $("#cdLead").textContent = open ? "The wait is over! Your Christmas friend is ready to be unwrapped." : `Your Christmas friend is revealed on ${openLabel()}. Let's start the countdown together, shall we?`;
+  $("#lastTitle").textContent = open ? "It's time! 🎄" : `Opens on ${openLabel()}`;
+  $("#lastLead").textContent = open ? "Tap your name, type your PIN and unwrap your Christmas friend." : "Come back then, tap your name, type your PIN and unwrap your Christmas friend.";
+  const lc = $("#lockCard"); if (lc) { lc.classList.toggle("hidden", open || !openAt); $("#lockDate").textContent = openLabel(); }
+}
+function show(n) {
+  slide = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((s, i) => s.classList.toggle("on", i === slide));
+  [...$("#bars").children].forEach((b, i) => { b.className = i < slide ? "done" : ""; });
+  const cur = $("#bars").children[slide]; void cur.offsetWidth; cur.className = "now";
+  clearTimeout(timer); if (slide < slides.length - 1) timer = setTimeout(() => show(slide + 1), 6000);
+}
+let storyAuto = false;
+function openJoin() { $("#joinSlot").appendChild($("#addCard")); $("#joinPage").classList.remove("hidden"); $("#joinPage").scrollTop = 0; }
+function closeJoin(tab) { try { localStorage.setItem("joinDone", "1"); } catch (e) {} $("#tab-people").prepend($("#addCard")); $("#joinPage").classList.add("hidden"); const b = document.querySelector(`.tiles [data-tab="${tab}"]`); if (b) b.click(); }
+$("#joinSkip").onclick = () => closeJoin("draw");
+function landing() { let j = null; try { j = localStorage.getItem("joinDone"); } catch (e) {} if (S && !S.started && !j) { openJoin(); return; } const t = (isOpen() && S && S.started) ? "draw" : "people"; const b = document.querySelector(`.tiles [data-tab="${t}"]`); if (b) b.click(); }
+function openStory() { $("#story").classList.remove("hidden"); show(0); }
+function closeStory() { clearTimeout(timer); $("#story").classList.add("hidden"); if (storyAuto) { storyAuto = false; landing(); } try { sessionStorage.setItem("seenStory", "1"); } catch (e) {} }
+$("#tapR").onclick = () => slide < slides.length - 1 ? show(slide + 1) : closeStory();
+$("#tapL").onclick = () => show(slide - 1);
+$("#storyX").onclick = closeStory; $("#storyGo").onclick = closeStory; $("#cdBtn").onclick = openStory;
+document.addEventListener("keydown", e => { if ($("#story").classList.contains("hidden")) return; if (e.key === "ArrowRight") $("#tapR").click(); if (e.key === "ArrowLeft") show(slide - 1); if (e.key === "Escape") closeStory(); });
+setInterval(tick, 1000);
+let storyShown = false;
+
+// ---- moving wish cards ----
+const SCENES = [["snow","Snowy night"],["sleigh","Santa's sleigh"],["tree","Glowing tree"],["candy","Candy cane Santa"],["gifts","Gift rain"],["globe","Snow globe"]];
+let GREETS = ["Frohe Weihnachten!","Fröhliche Weihnachten!","Frohes Fest!","Schöne Feiertage!","Besinnliche Weihnachten!","Frohe Weihnachten und ein gutes neues Jahr!","Guten Rutsch!","Ho ho ho!"];
+function rnd(seed) { let x = seed; return () => (x = (x * 9301 + 49297) % 233280) / 233280; }
+function flakes(n, seed, sizeMin = 2, sizeMax = 5, chars = "❄•") {
+  const r = rnd(seed); let h = "";
+  for (let i = 0; i < n; i++) { const c = chars[Math.floor(r() * chars.length)]; h += `<span class="flake" style="left:${(r() * 100).toFixed(1)}%;font-size:${(sizeMin + r() * (sizeMax - sizeMin)).toFixed(1)}cqw;animation-duration:${(5 + r() * 6).toFixed(1)}s;animation-delay:-${(r() * 10).toFixed(1)}s">${c}</span>`; }
+  return h;
+}
+const TOWN = `<svg class="town" viewBox="0 0 200 60" preserveAspectRatio="none"><path fill="#0c1438" d="M0 60V40h14V28l8-8 8 8v12h10V32h16v8h8V18h4V12h4v6h4v22h12V30l10-8 10 8v10h10V26h18v14h8V34h12v6h10V24l8-8 8 8v16h12v20z"/><g fill="#f2c14e"><rect x="18" y="32" width="3" height="3"/><rect x="60" y="26" width="2" height="3"/><rect x="92" y="34" width="3" height="3"/><rect x="128" y="30" width="3" height="3"/><rect x="170" y="30" width="3" height="3"/></g></svg>`;
+const CANE = `<svg viewBox="0 0 40 100"><path d="M10 96V30a14 14 0 0128 0v6" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M10 96V30a14 14 0 0128 0v6" fill="none" stroke="#e23b4a" stroke-width="9" stroke-dasharray="7 7" stroke-linecap="butt"/></svg>`;
+function sceneHTML(key, photo, greeting) {
+  let h = "";
+  if (key === "snow") h = `<span class="moon" style="right:10%;top:9%"></span>${TOWN}${flakes(34, 7)}`;
+  if (key === "sleigh") h = `<span class="moon" style="right:12%;top:10%;width:30cqw;height:30cqw"></span>${[12,30,48,66,84].map((x, i) => `<span class="star" style="left:${x}%;top:${8 + (i * 17) % 40}%;font-size:4cqw;animation-delay:${i * .4}s">✦</span>`).join("")}<span class="sleighgo">🦌🦌🛷</span>${TOWN}${flakes(14, 3, 1.5, 3, "•")}`;
+  if (key === "tree") { const r = rnd(5); h = `<svg class="treesvg" viewBox="0 0 100 120"><path fill="#2e8b57" d="M50 8 76 46H64l22 32H72l20 32H8l20-32H14l22-32H24z"/><path fill="#3fa76a" d="M50 8 76 46H64l22 32H72l20 32H50z" opacity=".55"/><rect x="44" y="110" width="12" height="10" fill="#7a4a22"/>${Array.from({length: 16}, (_, i) => `<circle class="bulb" cx="${22 + r() * 56}" cy="${34 + i * 4.6}" r="2.6" fill="${["#f2c14e","#ef5a64","#7cc4ff","#fff"][i % 4]}" style="animation-delay:${(r() * 1.4).toFixed(2)}s"/>`).join("")}<path class="topstar" fill="#f2c14e" d="m50 0 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg>${flakes(16, 11, 1.5, 3, "•")}`; }
+  if (key === "candy") h = `<span class="ring" style="width:78cqw;height:78cqw"></span><span class="ring r2" style="width:62cqw;height:62cqw"></span>${[[16,20],[80,26],[22,70],[84,64]].map(([x, y], i) => `<span class="star" style="left:${x}%;top:${y}%;font-size:5cqw;color:#ffc2d1;animation-delay:${i * .5}s">✦</span>`).join("")}<span class="shadow"></span><span class="cane" style="left:8%;top:30%">${CANE}</span><span class="cane" style="right:6%;top:24%;animation-delay:-1.2s;scale:-1 1">${CANE}</span><span class="santa em">🎅</span>`;
+  if (key === "gifts") { const r = rnd(9); h = Array.from({length: 9}, () => `<span class="giftfall" style="left:${(r() * 86).toFixed(0)}%;animation-duration:${(4 + r() * 4).toFixed(1)}s;animation-delay:-${(r() * 8).toFixed(1)}s">${["🎁","🎁","⭐","🍪"][Math.floor(r() * 4)]}</span>`).join("") + Array.from({length: 26}, () => `<span class="confetti" style="left:${(r() * 100).toFixed(0)}%;background:${["#fff","#f2c14e","#7cc4ff","#cdeccf"][Math.floor(r() * 4)]};animation-duration:${(4 + r() * 5).toFixed(1)}s;animation-delay:-${(r() * 9).toFixed(1)}s"></span>`).join(""); }
+  if (key === "globe") h = `<div class="glass"><span class="em" style="left:50%;bottom:8%;translate:-50% 0;font-size:34cqw;position:absolute">🎄</span><span class="em" style="left:14%;bottom:10%;font-size:12cqw;position:absolute">⛄</span>${flakes(26, 4, 1.5, 3.5, "•❄")}</div><span class="globebase"></span>${flakes(8, 2, 1.5, 2.5, "•")}`;
+  const pol = photo ? `<div class="polaroid"><img src="${esc(photo)}" alt=""></div>` : "";
+  const g = greeting ? `<div class="greet ${greeting.length > 22 ? "long" : ""}">${esc(greeting)}</div>` : "";
+  return `<div class="sc sc-${esc(key)}">${h}${pol}${g}</div>`;
+}
+$("#heroScene").innerHTML = sceneHTML("candy", null, "Frohe Weihnachten!");
+
+const MK = { scene: "candy", greeting: GREETS[0], to: "all", photo: null };
+const words = t => t.trim().split(/\s+/).filter(Boolean).length;
+function mkRender() {
+  $("#sceneGrid").innerHTML = SCENES.map(([k, n]) => `<button type="button" class="${MK.scene === k ? "on" : ""}" data-scene="${k}">${sceneHTML(k)}<span>${n}</span></button>`).join("");
+  $("#greetChips").innerHTML = GREETS.map((g, i) => `<button type="button" class="chip ${MK.greeting === g ? "on" : ""}" data-greet="${i}">${esc(g)}</button>`).join("");
+  const ppl = (S && S.participants) || [];
+  $("#toChips").innerHTML = `<button type="button" class="chip ${MK.to === "all" ? "on" : ""}" data-to="all"><i>🎄</i>Everyone</button>` + ppl.map(p => `<button type="button" class="chip ${MK.to === p.id ? "on" : ""}" data-to="${esc(p.id)}">${p.photo ? `<img src="${esc(p.photo)}" alt="">` : `<i>${initials(p.name)}</i>`}${esc(p.name)}</button>`).join("");
+  $("#mkPreview").innerHTML = sceneHTML(MK.scene, MK.photo, MK.greeting);
+  $("#mkPhotoX").classList.toggle("hidden", !MK.photo);
+  const w = words($("#mkNote").value); $("#mkWc").textContent = `${w} / 200 words`; $("#mkWc").classList.toggle("over", w > 200);
+}
+function mkStep(n) { $("#mk1").classList.toggle("hidden", n !== 1); $("#mk2").classList.toggle("hidden", n !== 2); $("#makerTitle").textContent = n === 1 ? "Choose a scene" : "Add a greeting"; $("#maker").scrollTop = 0; MK.step = n; mkRender(); }
+$("#makeBtn").onclick = () => { msg("#mkMsg", ""); $("#maker").classList.remove("hidden"); mkStep(1); };
+$("#makerBack").onclick = () => MK.step === 2 ? mkStep(1) : $("#maker").classList.add("hidden");
+$("#mkNext").onclick = () => mkStep(2);
+$("#maker").addEventListener("click", e => {
+  const s = e.target.closest("[data-scene]"), g = e.target.closest("[data-greet]"), t = e.target.closest("[data-to]");
+  if (s) { MK.scene = s.dataset.scene; mkRender(); }
+  if (g) { MK.greeting = GREETS[+g.dataset.greet]; mkRender(); }
+  if (t) { MK.to = t.dataset.to; mkRender(); }
+});
+$("#mkNote").oninput = () => { const w = words($("#mkNote").value); $("#mkWc").textContent = `${w} / 200 words`; $("#mkWc").classList.toggle("over", w > 200); };
+$("#mkPhoto").onchange = e => {
+  const file = e.target.files[0]; if (!file) return;
+  const img = new Image();
+  img.onload = () => { const k = Math.min(1, 700 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    MK.photo = c.toDataURL("image/jpeg", .85); URL.revokeObjectURL(img.src); mkRender(); };
+  img.onerror = () => msg("#mkMsg", "Couldn't read that photo. Try a JPG or PNG.");
+  img.src = URL.createObjectURL(file);
+};
+$("#mkPhotoX").onclick = () => { MK.photo = null; $("#mkPhoto").value = ""; mkRender(); };
+$("#mkSend").onclick = async () => {
+  if (words($("#mkNote").value) > 200) return msg("#mkMsg", "Your wish can have up to 200 words.");
+  $("#mkSend").disabled = true;
+  try {
+    const c = await api("/api/cards", { to: MK.to, from: $("#mkFrom").value, scene: MK.scene, greeting: MK.greeting, note: $("#mkNote").value, photo: MK.photo });
+    $("#maker").classList.add("hidden"); $("#mkNote").value = ""; MK.photo = null; $("#mkPhoto").value = "";
+    viewCard(c, c.to === "all" ? "Card sent to everyone! 🎉" : `Card sent to ${c.toName}! 🎉`);
+    loadWall();
+  } catch (e) { msg("#mkMsg", e.message); }
+  $("#mkSend").disabled = false;
+};
+function viewCard(c, title) {
+  $("#viewerTitle").textContent = title || "Your card";
+  $("#viewScene").innerHTML = sceneHTML(c.scene, c.photo, c.greeting);
+  $("#viewNote").textContent = c.note || ""; $("#viewNote").classList.toggle("hidden", !c.note);
+  $("#viewFrom").textContent = "Von: " + c.from; $("#viewTo").textContent = "Für: " + c.toName;
+  $("#viewer").classList.remove("hidden"); $("#viewer").scrollTop = 0;
+}
+$("#viewerBack").onclick = () => $("#viewer").classList.add("hidden");
+let WALL = [], INBOX = [];
+const thumb = (c, i, kind) => `<div>${kind === "wall" && S && S.isHost ? `<button class="btn ghost del" type="button" data-delcard="${esc(c.id)}">✕</button>` : ""}<button class="open" type="button" data-view="${kind}:${i}">${sceneHTML(c.scene, c.photo, c.greeting)}<div class="meta">Von ${esc(c.from)}</div></button></div>`;
+async function loadWall() {
+  try { const r = await api("/api/cards"); if (r.greetings) GREETS = r.greetings; WALL = r.cards; } catch (e) { return; }
+  const key = WALL.map(c => c.id).join() + (S && S.isHost);
+  if (key === loadWall.k) return; loadWall.k = key;
+  $("#wall").innerHTML = WALL.map((c, i) => thumb(c, i, "wall")).join("") || `<p class="muted">No cards yet. Send the first one!</p>`;
+}
+document.addEventListener("click", async e => {
+  const v = e.target.closest("[data-view]"), d = e.target.closest("[data-delcard]");
+  if (v) { const [k, i] = v.dataset.view.split(":"); const c = (k === "wall" ? WALL : INBOX)[+i]; if (c) viewCard(c, k === "wall" ? "A card for everyone" : "A card for you"); }
+  if (d && confirm("Delete this card?")) { try { await api(`/api/cards/${d.dataset.delcard}/delete`, {}); loadWall.k = null; loadWall(); } catch (err) {} }
+});
+$("#inboxBtn").onclick = async () => {
+  const ppl = (S && S.participants) || [];
+  if (!ppl.length) return msg("#inboxMsg", "Add yourself in Participants first.");
+  $("#inboxMsg").innerHTML = `<label for="inboxWho">Who are you?</label><div class="row"><select id="inboxWho" style="flex:1;min-height:44px;border-radius:14px;border:0;background:var(--bg);font:16px Poppins,sans-serif;padding:0 12px">${ppl.map(p => `<option value="${esc(p.id)}">${esc(p.name)}</option>`).join("")}</select><button class="btn" type="button" id="inboxGo">Open</button></div>`;
+  $("#inboxGo").onclick = async () => {
+    const p = ppl.find(x => x.id === $("#inboxWho").value); if (!p) return;
+    const pin = await askPin(p); if (pin === null) return;
+    try { const r = await api("/api/cards/inbox", { id: p.id, pin }); $("#pinAsk").classList.add("hidden"); INBOX = r.cards;
+      $("#inboxMsg").innerHTML = ""; msg("#inboxMsg", INBOX.length ? `${r.name}, you have ${INBOX.length} card${INBOX.length > 1 ? "s" : ""}!` : `No cards for ${r.name} yet.`, true);
+      $("#inboxList").innerHTML = INBOX.map((c, i) => thumb(c, i, "inbox")).join("");
+    } catch (err) { $("#pinAsk").classList.add("hidden"); msg("#inboxMsg", err.message); refresh(); }
+  };
+};
+
+// ---- party, quiz ----
+let X = { party: {}, bring: [], board: [], played: [] };
+const mapLink = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+function fmtWhen(d, t) {
+  if (!d) return t || "";
+  const dt = new Date(d + "T" + (t || "12:00") + ":00");
+  if (isNaN(dt)) return [d, t].filter(Boolean).join(", ");
+  return dt.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }) + (t ? ", " + t : "");
+}
+async function loadExtras() {
+  try { X = await api("/api/extras"); } catch (e) { return; }
+  const P = X.party || {};
+  $("#pTitle").textContent = P.title || "Christmas party";
+  $("#pWhen").textContent = fmtWhen(P.date, P.time) || "To be announced";
+  $("#pWhere").textContent = P.place || "To be announced";
+  $("#pMap").innerHTML = P.place ? `<a href="${esc(mapLink(P.place))}" target="_blank" rel="noopener">Open in Maps</a>` : "";
+  $("#pNotes").textContent = P.notes || ""; $("#pNotesRow").classList.toggle("hidden", !P.notes);
+  $("#partyEdit").classList.toggle("hidden", !(S && S.isHost));
+  if (S && S.isHost && !loadExtras.filled) { loadExtras.filled = true; $("#peTitle").value = P.title || ""; $("#peDate").value = P.date || ""; $("#peTime").value = P.time || ""; $("#pePlace").value = P.place || ""; $("#peNotes").value = P.notes || ""; }
+  $("#board").innerHTML = (X.board || []).map((r, i) => `<div><span class="rank">${["🥇","🥈","🥉"][i] || i + 1}</span>${r.photo ? `<img class="avatar" src="${esc(r.photo)}" alt="">` : `<div class="avatar">${initials(r.name)}</div>`}<span class="nm">${esc(r.name)}</span><span class="sc2">${r.score} / ${(X.quizCount || 15)}</span></div>`).join("") || `<p class="muted">Nobody has played yet. Be the first!</p>`;
+  $("#quizReset").classList.toggle("hidden", !(S && S.isHost) || !(X.board || []).length);
+  const sel = $("#quizWho"), keep = sel.value, ppl = (S && S.participants) || [];
+  const opts = ppl.map(p => `<option value="${esc(p.id)}">${esc(p.name)}${X.played.includes(p.id) ? " (played)" : ""}</option>`).join("");
+  if (sel.dataset.k !== opts) { sel.innerHTML = opts || `<option value="">Add yourself in People first</option>`; sel.dataset.k = opts; if (keep) sel.value = keep; }
+}
+$("#peSave").onclick = async () => {
+  try { await api("/api/party", { title: $("#peTitle").value, date: $("#peDate").value, time: $("#peTime").value, place: $("#pePlace").value, notes: $("#peNotes").value }); msg("#peMsg", "Saved!", true); loadExtras(); }
+  catch (e) { msg("#peMsg", e.message); }
+};
+$("#quizReset").onclick = async () => { if (!confirm("Reset all quiz scores? Everyone can play again.")) return; try { await api("/api/quiz/reset", {}); loadExtras(); } catch (e) {} };
+
+// Quiz
+const QZ = { i: 0, answers: [], who: null, qs: [] };
+function qRender() {
+  const q = QZ.qs[QZ.i]; if (!q) return;
+  $("#qNum").textContent = `Question ${QZ.i + 1} of ${QZ.qs.length}`;
+  $("#qText").textContent = q.q;
+  $("#qOpts").innerHTML = q.options.map((o, j) => `<button type="button" class="opt ${QZ.answers[QZ.i] === j ? "on" : ""}" data-opt="${j}">${esc(o)}</button>`).join("");
+  $("#qBar").style.width = (QZ.i / QZ.qs.length * 100) + "%";
+  $("#qPrev").disabled = QZ.i === 0;
+  $("#qNext").textContent = QZ.i === QZ.qs.length - 1 ? "Finish and save my score" : "Next";
+}
+$("#qOpts").addEventListener("click", e => { const o = e.target.closest("[data-opt]"); if (!o) return; QZ.answers[QZ.i] = +o.dataset.opt; msg("#qMsg", ""); qRender(); });
+$("#quizGo").onclick = async () => {
+  const ppl = (S && S.participants) || [], p = ppl.find(x => x.id === $("#quizWho").value);
+  if (!p) return msg("#quizMsg", "Add yourself in People first.");
+  if (X.played.includes(p.id)) return msg("#quizMsg", `${p.name} has already played. Check the leaderboard!`);
+  try { QZ.qs = (await api("/api/quiz/questions", { id: p.id })).quiz; } catch (e) { return msg("#quizMsg", e.message); }
+  QZ.i = 0; QZ.answers = []; QZ.who = p; msg("#quizMsg", "");
+  $("#quizStart").classList.add("hidden"); $("#quizPlay").classList.remove("hidden"); qRender();
+};
+$("#qPrev").onclick = () => { if (QZ.i > 0) { QZ.i--; qRender(); } };
+$("#qNext").onclick = async () => {
+  if (QZ.answers[QZ.i] === undefined) return msg("#qMsg", "Pick an answer first.");
+  if (QZ.i < QZ.qs.length - 1) { QZ.i++; qRender(); return; }
+  const pin = await askPin(QZ.who); if (pin === null) return;
+  try {
+    const r = await api("/api/quiz", { id: QZ.who.id, pin, answers: QZ.answers });
+    $("#pinAsk").classList.add("hidden");
+    $("#quizPlay").classList.add("hidden"); $("#quizDone").classList.remove("hidden");
+    $("#qScore").textContent = `${r.score} / ${r.total}`;
+    $("#qReview").innerHTML = QZ.qs.map((q, i) => `<div class="qcard"><div class="qn">${i + 1}. ${esc(q.q)}</div><div class="opts" style="margin-top:8px"><div class="opt right">✓ ${esc(q.options[r.correct[i]])}</div>${QZ.answers[i] !== r.correct[i] ? `<div class="opt wrong">✗ ${esc(q.options[QZ.answers[i]])}</div>` : ""}</div></div>`).join("");
+    loadExtras();
+  } catch (e) { $("#pinAsk").classList.add("hidden"); msg("#qMsg", e.message); refresh(); }
+};
+$("#qAgain").onclick = () => { $("#quizDone").classList.add("hidden"); $("#quizStart").classList.remove("hidden"); };
+
+loadExtras(); setInterval(loadExtras, 10000);
+loadWall(); setInterval(loadWall, 15000);
+refresh();
+setInterval(refresh, 4000);
+const ROPE_SANTA = `<svg viewBox="0 0 130 240" aria-hidden="true"><g class="rs-swing"><path d="M66 -40 C66 40 68 96 64 150 C61 190 46 212 30 226" stroke="#c98a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M66 -40 C66 40 68 96 64 150 C61 190 46 212 30 226" stroke="#8f5a22" stroke-width="6" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/><g class="rs-legs"><path d="M52 168 q22 -6 34 6 l4 24 h-12 l-3 -16 q-12 -2 -22 4 z" fill="#d8323f"/><path d="M58 176 q20 -2 30 12 l2 18 h-10 l-2 -12 q-10 -4 -20 0 z" fill="#c22a36"/><rect x="76" y="196" width="18" height="7" rx="3" fill="#fff"/><rect x="72" y="202" width="22" height="7" rx="3" fill="#fff"/><path d="M78 202 h18 q10 0 10 8 h-28 z" fill="#1f2430"/><path d="M74 208 h18 q10 0 10 8 h-28 z" fill="#2a2f3a"/></g><path d="M32 118 q-6 30 8 52 q22 10 40 -2 q8 -26 -2 -50 q-22 -10 -46 0 z" fill="#e23a47"/><path d="M36 150 h44 v9 h-44 z" fill="#1f2430"/><rect x="52" y="148" width="12" height="13" rx="2" fill="none" stroke="#e9b949" stroke-width="3"/><path d="M56 120 v30" stroke="#fff" stroke-width="5"/><path d="M38 124 q8 -26 22 -40" stroke="#e23a47" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M76 126 q-2 -10 -8 -18" stroke="#e23a47" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="61" cy="80" r="7" fill="#f6d2b8"/><circle cx="68" cy="104" r="7" fill="#f6d2b8"/><g class="rs-head"><path d="M20 92 q-8 -30 18 -36 q22 -2 26 18 z" fill="#e23a47"/><path d="M22 70 q-10 4 -12 18" stroke="#e23a47" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="10" cy="92" r="6" fill="#fff"/><ellipse cx="42" cy="76" rx="22" ry="6" fill="#fff"/><circle cx="42" cy="92" r="16" fill="#f6d2b8"/><path d="M24 94 q0 32 20 34 q20 -2 20 -34 q-8 12 -20 10 q-12 2 -20 -10 z" fill="#fff"/><ellipse cx="37" cy="101" rx="7" ry="4" fill="#fff"/><ellipse cx="49" cy="101" rx="7" ry="4" fill="#fff"/><circle cx="43" cy="97" r="3.5" fill="#f0a58a"/><circle cx="36" cy="89" r="2" fill="#1f2430"/><circle cx="50" cy="89" r="2" fill="#1f2430"/><circle cx="30" cy="95" r="3" fill="#f5a3a3" opacity=".7"/><circle cx="56" cy="95" r="3" fill="#f5a3a3" opacity=".7"/><path d="M39 108 q4 4 8 0" stroke="#c0505a" stroke-width="2" fill="none" stroke-linecap="round"/></g></g></svg>`;
+document.querySelectorAll("[data-santa]").forEach(e => e.innerHTML = ROPE_SANTA);
+$("#giftLink").onclick = () => document.querySelector('.tiles [data-tab="gifts"]').click();
+</script>
+</body>
+</html>

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Christmas Friend (Secret Santa).
+"""Christmas 2026 @Dortmund - Secret Santa (Christmas friend) draw.
 
 Local:   python santa.py            (friends on the same Wi-Fi scan the QR code)
 Online:  any Python web host that runs WSGI apps, using `application` below
          (set HOST_PIN so only you can start or reset the draw).
 """
-import base64, hashlib, io, json, os, random, re, secrets, socket, sys, threading, uuid
+import base64, hashlib, io, time, json, os, random, re, secrets, socket, sys, threading, uuid
 
 PORT = int(os.environ.get("PORT", "8000"))
 BUDGET = os.environ.get("BUDGET", "€10 – €15")
@@ -17,6 +17,15 @@ if os.path.exists(CONFIG_FILE):
         CONFIG = json.load(f)
 HOST_PIN = str(os.environ.get("HOST_PIN") or CONFIG.get("host_pin") or "").strip()
 BUDGET = os.environ.get("BUDGET") or CONFIG.get("budget") or BUDGET
+# Friends can only see their Christmas friend from this moment on ("off" disables the lock)
+OPEN_AT = str(os.environ.get("OPEN_AT") or CONFIG.get("open_at") or "2026-12-20T00:00:00+01:00").strip()
+if OPEN_AT.lower() in ("", "off", "none", "0"):
+    OPEN_TS = None
+else:
+    from datetime import datetime
+    _open = datetime.fromisoformat(OPEN_AT)
+    OPEN_TS = _open.timestamp()
+    OPEN_LABEL = f"{_open.day} {_open.strftime('%B')}"
 DATA_FILE = os.path.join(HERE, "data.json")
 PHOTO_DIR = os.path.join(HERE, "photos")
 STATIC_DIR = os.path.join(HERE, "static")
@@ -92,6 +101,87 @@ def set_pin(p, pin):
 
 def check_pin(p, pin):
     return secrets.compare_digest(hash_pin(pin, p["pin_salt"])[1], p["pin_hash"])
+
+
+def verify_pin(p, pin):
+    """Check (or, after a host reset, set) a person's PIN. Returns an error text, or None if OK."""
+    pin = str(pin or "").strip()
+    if not p.get("pin_hash"):
+        # PIN was reset by the host (or never set): this tap chooses a new one
+        if not PIN_RE.fullmatch(pin):
+            return "Choose a new secret PIN of 4 to 8 digits."
+        set_pin(p, pin)
+        save(DATA)
+        return None
+    if p.get("fails", 0) >= MAX_TRIES:
+        return f"Too many wrong PINs for {p['name']}. Ask the host to reset the PIN."
+    if not check_pin(p, pin):
+        p["fails"] = p.get("fails", 0) + 1
+        save(DATA)
+        left = MAX_TRIES - p["fails"]
+        return (f"Wrong PIN. {left} {'try' if left == 1 else 'tries'} left." if left
+                else f"Wrong PIN. {p['name']} is now locked; ask the host to reset the PIN.")
+    p["fails"] = 0
+    return None
+
+
+SCENES = {"snow", "sleigh", "tree", "candy", "gifts", "globe"}
+GREETINGS = ["Frohe Weihnachten!", "Fröhliche Weihnachten!", "Frohes Fest!", "Schöne Feiertage!",
+             "Besinnliche Weihnachten!", "Frohe Weihnachten und ein gutes neues Jahr!", "Guten Rutsch!",
+             "Ho ho ho!"]
+MAX_WORDS = 200
+
+
+QUIZ_PER_PLAYER = 15
+QUIZ = [  # (question, options, index of the right answer); every player gets a random 15. Kerala and Bible questions are in Malayalam.
+    ("On which day do German children put out their boots for Nikolaus?", ["1 December", "6 December", "24 December", "6 January"], 1),
+    ("When are presents usually opened in Germany?", ["Christmas Eve (24 Dec)", "Christmas Day (25 Dec)", "New Year's Eve", "6 January"], 0),
+    ("Who brings the presents in many German homes, especially in the south and west?", ["The Christkind", "Father Frost", "The Easter Bunny", "Befana"], 0),
+    ("Who is Nikolaus's grumpy helper in German tradition?", ["Knecht Ruprecht", "Rudolph", "Hans Sachs", "Max und Moritz"], 0),
+    ("What does \"Glühwein\" mean word for word?", ["Glowing wine", "Sweet wine", "Winter wine", "Spiced juice"], 0),
+    ("Which city is the home of the famous Christmas Stollen?", ["Munich", "Dresden", "Hamburg", "Bonn"], 1),
+    ("Which German city is famous for its Christkindlesmarkt and Lebkuchen?", ["Hamburg", "Cologne", "Nuremberg", "Dortmund"], 2),
+    ("What is the Dortmund Christmas market famous for?", ["A giant Christmas tree made of many spruce trees", "An ice palace", "Market stalls on boats", "A ski slope"], 0),
+    ("How many candles are on a traditional Advent wreath?", ["3", "4", "6", "24"], 1),
+    ("The song \"O Tannenbaum\" is about a...", ["Snowman", "Fir tree", "Reindeer", "Bell"], 1),
+    ("Which days are public holidays for Christmas in Germany?", ["Only 24 December", "25 and 26 December", "24 to 31 December", "Only 6 January"], 1),
+    ("Where did the tradition of the decorated Christmas tree begin?", ["Germany", "USA", "Italy", "Finland"], 0),
+    ("1883-ൽ ഇന്ത്യയിലെ ആദ്യത്തെ ക്രിസ്മസ് കേക്ക് ഉണ്ടാക്കിയത് കേരളത്തിലെ ഏത് പട്ടണത്തിലാണെന്ന് പറയപ്പെടുന്നു?", ["തലശ്ശേരി", "കൊച്ചി", "ആലപ്പുഴ", "മൂന്നാർ"], 0),
+    ("AD 52-ൽ കേരളത്തിൽ എത്തിയതായി വിശ്വസിക്കപ്പെടുന്ന അപ്പോസ്തലൻ ആര്?", ["വിശുദ്ധ പത്രോസ്", "മാർ തോമാശ്ലീഹാ", "വിശുദ്ധ പൗലോസ്", "വിശുദ്ധ യോഹന്നാൻ"], 1),
+    ("ക്രിസ്മസിന് കേരളത്തിലെ കുടുംബങ്ങൾ ഒരുക്കുന്ന തിരുപ്പിറവി രംഗത്തിന്റെ പേര് എന്ത്?", ["പുൽക്കൂട്", "പൂക്കളം", "ചെണ്ട", "കോലം"], 0),
+    ("ക്രിസ്മസിന് കേരളത്തിലെ വീടുകളുടെ മുന്നിൽ എന്താണ് തൂക്കുന്നത്?", ["വലിയ നക്ഷത്ര വിളക്ക്", "മത്തങ്ങ", "മുളക് മാല", "പട്ടം"], 0),
+    ("കേരളത്തിൽ സാന്താക്ലോസിനെ സാധാരണ എന്താണ് വിളിക്കുന്നത്?", ["ക്രിസ്മസ് പാപ്പ", "രാജ സാന്താ", "ദാദാ നോയൽ", "ഭായി ക്ലോസ്"], 0),
+    ("കേരളത്തിലെ ക്രിസ്മസ് പ്രഭാതത്തിലെ പ്രശസ്തമായ പ്രാതൽ ഏത്?", ["അപ്പവും സ്റ്റൂവും", "ഇഡ്ഡലിയും സാമ്പാറും", "പുട്ടും പഴവും", "ദോശയും ചട്ണിയും"], 0),
+    ("കേരളത്തിൽ ക്രിസ്മസിന് ഏറ്റവും പ്രിയപ്പെട്ട കേക്ക് ഏത്?", ["ചീസ് കേക്ക്", "പ്ലം കേക്ക്", "ബ്ലാക്ക് ഫോറസ്റ്റ് കേക്ക്", "ക്യാരറ്റ് കേക്ക്"], 1),
+    ("ക്രിസ്മസിന് പല കേരള കുടുംബങ്ങളും വീട്ടിൽ ഉണ്ടാക്കുന്ന പാനീയം ഏത്?", ["ലസ്സി", "വീട്ടിലുണ്ടാക്കുന്ന മുന്തിരി വൈൻ", "ചായ ലാറ്റെ", "ഇളനീർ"], 1),
+    ("പല കേരള ക്രൈസ്തവരും ക്രിസ്മസിന് മുമ്പ് നോമ്പ് നോക്കുന്നു. ഈ നോമ്പ് എത്ര ദിവസമാണ്?", ["7 ദിവസം", "12 ദിവസം", "25 ദിവസം", "40 ദിവസം"], 2),
+    ("\"Christmas greetings\" മലയാളത്തിൽ എങ്ങനെ പറയും?", ["ക്രിസ്മസ് ആശംസകൾ", "ക്രിസ്മസ് മുബാറക്", "ക്രിസ്മസ് വണക്കം", "ക്രിസ്മസ് ബധായി"], 0),
+    ("യേശു ജനിച്ചത് ഏത് പട്ടണത്തിലാണ്? (മത്തായി 2:1, ലൂക്കാ 2:4-7)", ["നസറത്ത്", "ജറുസലേം", "ബേത്ലഹേം", "ജെറീക്കോ"], 2),
+    ("യേശുവിന്റെ അമ്മയുടെ പേര് എന്ത്? (ലൂക്കാ 1:27)", ["മറിയം", "മാർത്ത", "എലിസബത്ത്", "സാറാ"], 0),
+    ("മറിയത്തിന് ഒരു മകൻ ജനിക്കുമെന്ന് അറിയിച്ച ദൂതൻ ആര്? (ലൂക്കാ 1:26-31)", ["മിഖായേൽ", "ഗബ്രിയേൽ", "റഫായേൽ", "ഊറിയേൽ"], 1),
+    ("ജനിച്ച ശേഷം ഉണ്ണിയേശുവിനെ എവിടെയാണ് കിടത്തിയത്? (ലൂക്കാ 2:7)", ["തൊട്ടിലിൽ", "പുൽത്തൊട്ടിയിൽ", "കുട്ടയിൽ", "വള്ളത്തിൽ"], 1),
+    ("യേശുവിനെ പുൽത്തൊട്ടിയിൽ കിടത്തിയത് എന്തുകൊണ്ട്? (ലൂക്കാ 2:7)", ["അവിടെ കൂടുതൽ ചൂട് ഉണ്ടായിരുന്നതുകൊണ്ട്", "സത്രത്തിൽ അവർക്ക് സ്ഥലം ഇല്ലാതിരുന്നതുകൊണ്ട്", "ഇടയന്മാർ ആവശ്യപ്പെട്ടതുകൊണ്ട്", "അതായിരുന്നു ആചാരം"], 1),
+    ("യേശുവിന്റെ ജനനവാർത്ത ദൂതന്മാരിൽ നിന്ന് ആദ്യം കേട്ടത് ആര്? (ലൂക്കാ 2:8-11)", ["മീൻപിടുത്തക്കാർ", "ഇടയന്മാർ", "പടയാളികൾ", "പുരോഹിതന്മാർ"], 1),
+    ("യേശുവിനെ കണ്ടെത്താൻ ജ്ഞാനികൾ എന്തിനെയാണ് പിന്തുടർന്നത്? (മത്തായി 2:2, 2:9)", ["ഒരു നദി", "ഒരു നക്ഷത്രം", "ഒരു വാൽനക്ഷത്രം", "ഒരു ഭൂപടം"], 1),
+    ("ജ്ഞാനികൾ കൊണ്ടുവന്ന കാഴ്ചകൾ ഏവ? (മത്തായി 2:11)", ["പൊന്ന്, കുന്തിരിക്കം, മീറ", "അപ്പം, വീഞ്ഞ്, എണ്ണ", "വെള്ളി, പട്ട്, സുഗന്ധദ്രവ്യങ്ങൾ", "ആട്ടിൻകുട്ടി, കമ്പിളി, പാൽ"], 0),
+    ("ഉണ്ണിയേശുവിനെ ഉപദ്രവിക്കാൻ ആഗ്രഹിച്ച രാജാവ് ആര്? (മത്തായി 2:3, 2:16)", ["ദാവീദ് രാജാവ്", "ഹേറോദേസ് രാജാവ്", "സോളമൻ രാജാവ്", "അഗസ്റ്റസ് സീസർ"], 1),
+    ("മറിയത്തെയും യേശുവിനെയും സുരക്ഷിതരാക്കാൻ യൗസേപ്പ് ഏത് രാജ്യത്തേക്കാണ് കൊണ്ടുപോയത്? (മത്തായി 2:13-14)", ["ഈജിപ്ത്", "ഗ്രീസ്", "പേർഷ്യ", "റോം"], 0),
+    ("യൗസേപ്പും മറിയവും ബേത്ലഹേമിലേക്ക് യാത്ര ചെയ്തത് എന്തിന്? (ലൂക്കാ 2:1-4)", ["ഒരു വിവാഹത്തിന്", "അഗസ്റ്റസ് സീസർ കല്പിച്ച ജനസംഖ്യാ കണക്കെടുപ്പിന്", "ദേവാലയം സന്ദർശിക്കാൻ", "സാധനങ്ങൾ വിൽക്കാൻ"], 1),
+    ("യൗസേപ്പും മറിയവും ഏത് പട്ടണത്തിൽ നിന്നാണ് ബേത്ലഹേമിലേക്ക് പോയത്? (ലൂക്കാ 2:4)", ["നസറത്ത്", "കഫർണാം", "ബഥാനിയ", "ജറുസലേം"], 0),
+    ("\"ഇമ്മാനുവേൽ\" എന്ന പേരിന്റെ അർത്ഥം എന്ത്? (മത്തായി 1:23)", ["സമാധാനത്തിന്റെ രാജകുമാരൻ", "ദൈവം നമ്മോടുകൂടെ", "ദാവീദിന്റെ പുത്രൻ", "ലോകത്തിന്റെ പ്രകാശം"], 1),
+    ("Which reindeer has a red nose?", ["Dasher", "Comet", "Rudolph", "Blitzen"], 2),
+    ("\"Stille Nacht\" (Silent Night) was first performed in which country?", ["Germany", "Switzerland", "Austria", "Poland"], 2),
+    ("What does \"Frohe Weihnachten\" mean?", ["Happy New Year", "Merry Christmas", "Silent night", "Good luck"], 1),
+    ("Which Christmas film stars Kevin McCallister?", ["Elf", "Home Alone", "The Polar Express", "Love Actually"], 1),
+    ("What colour is the Grinch?", ["Red", "Blue", "Green", "Purple"], 2),
+]
+
+
+def card_public(c):
+    to = find(c["to"]) if c["to"] != "all" else None
+    return {"id": c["id"], "to": c["to"], "toName": to["name"] if to else "Everyone", "from": c["from"],
+            "scene": c["scene"], "greeting": c["greeting"], "note": c["note"], "at": c["at"],
+            "photo": f"photos/{c['id']}.jpg" if c.get("hasPhoto") else None}
 
 
 def find(pid):
@@ -171,13 +261,29 @@ def handle(r):
             with LOCK:
                 return resp(200, {"participants": [public(p) for p in DATA["participants"]],
                                   "started": DATA["started"], "isHost": r.is_host(), "needPin": bool(HOST_PIN),
-                                  "budget": BUDGET, "url": r.base_url()})
+                                  "budget": BUDGET, "url": r.base_url(),
+                                  "openAt": OPEN_TS * 1000 if OPEN_TS else None, "now": time.time() * 1000})
         if path == "/qr.svg":
             if not segno:
                 return err("QR library missing: run  pip install segno", 500)
             buf = io.BytesIO()
             segno.make(r.base_url(), error="m").save(buf, kind="svg", scale=8, border=2, dark="#7a1020")
             return resp(200, buf.getvalue(), "image/svg+xml")
+        if path == "/api/extras":
+            with LOCK:
+                board = []
+                for pid, q in DATA.get("quiz", {}).items():
+                    p = find(pid)
+                    if p:
+                        board.append({"name": p["name"], "photo": public(p)["photo"], "score": q["score"], "at": q["at"]})
+                board.sort(key=lambda x: (-x["score"], x["at"]))
+                return resp(200, {"party": DATA.get("party", {}), "bring": DATA.get("bring", []),
+                                  "quizCount": QUIZ_PER_PLAYER, "board": board,
+                                  "played": list(DATA.get("quiz", {}).keys())})
+        if path == "/api/cards":
+            with LOCK:
+                return resp(200, {"cards": [card_public(c) for c in reversed(DATA.get("cards", [])) if c["to"] == "all"],
+                                  "greetings": GREETINGS})
         m = re.fullmatch(r"/photos/([0-9a-f]{12})\.jpg", path)
         if m and os.path.exists(os.path.join(PHOTO_DIR, m.group(1) + ".jpg")):
             with open(os.path.join(PHOTO_DIR, m.group(1) + ".jpg"), "rb") as f:
@@ -215,28 +321,102 @@ def handle(r):
         if path == "/api/draw":
             if not DATA["started"]:
                 return err("The draw hasn't started yet. Wait for the host to start it.")
+            if OPEN_TS and time.time() < OPEN_TS:
+                return err(f"Patience! Your Christmas friend is revealed on {OPEN_LABEL}. 🎄")
             p = find(str(b.get("id")))
             if not p:
                 return err("Unknown person.")
-            pin = str(b.get("pin", "")).strip()
-            if not p.get("pin_hash"):
-                # PIN was reset by the host (or never set): this tap chooses a new one
-                if not PIN_RE.fullmatch(pin):
-                    return err("Choose a new secret PIN of 4 to 8 digits.")
-                set_pin(p, pin)
-            else:
-                if p.get("fails", 0) >= MAX_TRIES:
-                    return err(f"Too many wrong PINs for {p['name']}. Ask the host to reset the PIN.")
-                if not check_pin(p, pin):
-                    p["fails"] = p.get("fails", 0) + 1
-                    save(DATA)
-                    left = MAX_TRIES - p["fails"]
-                    return err(f"Wrong PIN. {left} {'try' if left == 1 else 'tries'} left." if left else f"Wrong PIN. {p['name']} is now locked; ask the host to reset the PIN.")
-                p["fails"] = 0
+            problem = verify_pin(p, b.get("pin"))
+            if problem:
+                return err(problem)
             p["drawn"] = True
             save(DATA)
             target = find(DATA["assign"][p["id"]])
             return resp(200, {"you": p["name"], "friend": public(target)})
+
+        if path == "/api/cards":
+            cards = DATA.setdefault("cards", [])
+            if len(cards) >= 500:
+                return err("The card box is full. Ask the host to delete some cards.")
+            to = str(b.get("to", "all"))
+            if to != "all" and not find(to):
+                return err("Choose who the card is for.")
+            sender = str(b.get("from", "")).strip()[:40] or "Your Secret Santa"
+            scene = str(b.get("scene", ""))
+            if scene not in SCENES:
+                return err("Choose a scene for your card.")
+            greeting = str(b.get("greeting", ""))
+            if greeting not in GREETINGS:
+                return err("Choose a greeting.")
+            note = str(b.get("note", "")).strip()
+            if len(note.split()) > MAX_WORDS or len(note) > 2000:
+                return err(f"Your note can have up to {MAX_WORDS} words.")
+            c = {"id": uuid.uuid4().hex[:12], "to": to, "from": sender, "scene": scene,
+                 "greeting": greeting, "note": note, "at": int(time.time() * 1000), "hasPhoto": False}
+            if b.get("photo"):  # optional picture, e.g. you with your Christmas friend
+                if not save_photo(c, b.get("photo")):
+                    return err("That photo could not be read. Try another one.")
+                c.pop("v", None)
+            cards.append(c)
+            save(DATA)
+            return resp(200, card_public(c))
+
+        if path == "/api/cards/inbox":
+            p = find(str(b.get("id")))
+            if not p:
+                return err("Choose your name.")
+            problem = verify_pin(p, b.get("pin"))
+            if problem:
+                return err(problem)
+            save(DATA)
+            mine = [card_public(c) for c in reversed(DATA.get("cards", [])) if c["to"] == p["id"]]
+            return resp(200, {"name": p["name"], "cards": mine})
+
+        if path == "/api/bring":
+            items = DATA.setdefault("bring", [])
+            who = str(b.get("who", "")).strip()[:40]
+            what = str(b.get("what", "")).strip()[:80]
+            if not who or not what:
+                return err("Write your name and what you bring.")
+            if len(items) >= 150:
+                return err("The list is full.")
+            items.append({"id": uuid.uuid4().hex[:12], "who": who, "what": what})
+            save(DATA)
+            return resp(200, {"ok": True})
+
+        if path == "/api/quiz/questions":
+            p = find(str(b.get("id")))
+            if not p:
+                return err("Choose your name.")
+            sets = DATA.setdefault("quizQs", {})
+            idx = sets.get(p["id"])
+            if not idx or any(not isinstance(i, int) or i >= len(QUIZ) for i in idx):
+                idx = random.SystemRandom().sample(range(len(QUIZ)), min(QUIZ_PER_PLAYER, len(QUIZ)))
+                sets[p["id"]] = idx
+                save(DATA)
+            return resp(200, {"quiz": [{"q": QUIZ[i][0], "options": QUIZ[i][1]} for i in idx]})
+
+        if path == "/api/quiz":
+            p = find(str(b.get("id")))
+            if not p:
+                return err("Choose your name.")
+            played = DATA.setdefault("quiz", {})
+            if p["id"] in played:
+                return err(f"{p['name']} has already played. Score: {played[p['id']]['score']} / {QUIZ_PER_PLAYER}.")
+            problem = verify_pin(p, b.get("pin"))
+            if problem:
+                return err(problem)
+            idx = DATA.get("quizQs", {}).get(p["id"])
+            if not idx:
+                return err("Start the quiz first.")
+            answers = b.get("answers")
+            if not isinstance(answers, list) or len(answers) != len(idx):
+                return err("Answer every question first.")
+            correct = [QUIZ[i][2] for i in idx]
+            score = sum(1 for given, right in zip(answers, correct) if given == right)
+            played[p["id"]] = {"score": score, "at": int(time.time() * 1000)}
+            save(DATA)
+            return resp(200, {"score": score, "total": len(idx), "correct": correct})
 
         if path == "/api/hostcheck":
             return resp(200, {"ok": r.is_host()})
@@ -260,6 +440,33 @@ def handle(r):
             for p in DATA["participants"]:
                 p.pop("drawn", None)
             save(DATA)
+            return resp(200, {"ok": True})
+        if path == "/api/party":
+            DATA["party"] = {k: str(b.get(k, "")).strip()[:lim] for k, lim in
+                             (("title", 80), ("date", 10), ("time", 5), ("place", 120), ("notes", 600))}
+            save(DATA)
+            return resp(200, {"ok": True})
+        m = re.fullmatch(r"/api/bring/([0-9a-f]{12})/delete", path)
+        if m:
+            DATA["bring"] = [i for i in DATA.get("bring", []) if i["id"] != m.group(1)]
+            save(DATA)
+            return resp(200, {"ok": True})
+        if path == "/api/quiz/reset":
+            DATA["quiz"] = {}
+            DATA["quizQs"] = {}
+            save(DATA)
+            return resp(200, {"ok": True})
+        m = re.fullmatch(r"/api/cards/([0-9a-f]{12})/delete", path)
+        if m:
+            cards = DATA.get("cards", [])
+            c = next((c for c in cards if c["id"] == m.group(1)), None)
+            if c:
+                cards.remove(c)
+                try:
+                    os.remove(os.path.join(PHOTO_DIR, c["id"] + ".jpg"))
+                except OSError:
+                    pass
+                save(DATA)
             return resp(200, {"ok": True})
         m = re.fullmatch(r"/api/participants/([0-9a-f]{12})/(delete|resetpin)", path)
         if m:
@@ -302,7 +509,7 @@ def main():
             pass
 
     srv = make_server("0.0.0.0", PORT, application, server_class=Server, handler_class=Quiet)
-    print("\n  🎄  Christmas Friend is running!\n")
+    print("\n  🎄  Christmas 2026 @Dortmund is running!\n")
     print(f"  On this computer (host controls):  http://localhost:{PORT}/")
     print(f"  Friends' phones (same Wi-Fi):      {LAN_URL}\n")
     if segno:
