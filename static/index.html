@@ -104,8 +104,8 @@
   .jtop small { color:var(--coral); font-weight:600; } .jtop h2 { margin:2px 0 6px; font-size:24px; } .jtop p { margin:0; font-size:13px; color:#3d4a40; }
   #joinSlot .card { margin:16px 20px; box-shadow:none; }
   #joinSkip { display:block; width:calc(100% - 40px); margin:0 20px; }
-  .story { position:fixed; inset:0; z-index:20; display:flex; justify-content:center; background:#0b1f66; }
-  .story .frame { position:relative; width:100%; max-width:520px; height:100%; overflow:hidden; color:#fff;
+  .story { position:fixed; inset:0; z-index:20; background:linear-gradient(180deg,#2c5be0 0%,#3f74f0 55%,#7fa8ff 100%); }
+  .story .frame { position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:520px; overflow:hidden; color:#fff;
     background: radial-gradient(circle at 80% 110%, #9cc0ff 0, transparent 45%), radial-gradient(circle at 10% 90%, #c9dcff99 0, transparent 35%), linear-gradient(180deg,#2c5be0 0%,#3f74f0 55%,#7fa8ff 100%); }
   .bars { position:absolute; top:14px; left:16px; right:16px; display:flex; gap:6px; z-index:3; }
   .bars span { flex:1; height:3px; border-radius:3px; background:#ffffff55; overflow:hidden; }
@@ -152,7 +152,8 @@
   @keyframes htBlink { from { opacity:.35; } to { opacity:1; } }
   @keyframes htStar { 50% { transform:scale(1.25) rotate(18deg); } }
   @media (prefers-reduced-motion: reduce) { .herotree * { animation:none !important; } }
-  .slide .ropesanta { right:4%; top:0; width:120px; height:220px; }
+  .slide .ropesanta { right:4%; top:64px; width:88px; height:168px; }
+  .slide .ropesanta ~ p, .slide h2:has(+ .ropesanta) { max-width:calc(100% - 92px); }
   @media (prefers-reduced-motion: reduce) { .rs-swing, .rs-legs, .rs-head { animation:none; } }
   section > .featlock { display:none; }
   section.locked > .featlock { display:block; }
