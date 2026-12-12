@@ -349,7 +349,6 @@
     <div class="card gcat"><h2>🍳 Tasty</h2><div class="glist"><div class="gi t4"><span>🌶️</span><div><b>Hot sauce or spice set</b><small>For people who love cooking</small></div></div><div class="gi t4"><span>🍪</span><div><b>Christmas cookies</b><small>Homemade Plätzchen or Lebkuchen in a nice tin</small></div></div><div class="gi t4"><span>🍷</span><div><b>Mulled wine kit</b><small>A bottle of Glühwein plus spices and a mug</small></div></div><div class="gi t4"><span>📒</span><div><b>Notebook and nice pen</b><small>For plans, doodles or a diary</small></div></div></div></div>
   </section>
   <section id="tab-party" class="hidden">
-    <div class="featlock lockcard"><div class="ropesanta" data-santa></div><h3>🔒 Opens on <span class="featDate">20 December</span></h3><div>This part of the app unlocks together with your Christmas friend. Until then, have a look at the gift ideas!</div><div class="count" data-cd></div></div>
     <div class="party">
       <h2 id="pTitle">Christmas party</h2>
       <div class="prow"><span class="ic">📅</span><div><small>When</small><b id="pWhen">To be announced</b></div></div>
@@ -368,7 +367,7 @@
     </div>
   </section>
   <section id="tab-quiz" class="hidden">
-    <div class="featlock lockcard"><div class="ropesanta" data-santa></div><h3>🔒 Opens on <span class="featDate">20 December</span></h3><div>This part of the app unlocks together with your Christmas friend. Until then, have a look at the gift ideas!</div><div class="count" data-cd></div></div>
+    <div class="featlock lockcard"><div class="ropesanta" data-santa></div><h3>🔒 The quiz isn't open yet</h3><div>The host will open it at the party. Get ready: 20 questions, and the top scorer wins a gift! 🏆</div></div>
     <div class="card" id="quizStart">
       <h2>Christmas quiz</h2>
       <p class="muted">20 random questions (from 100) about Christmas in Germany, Christmas in Kerala and the birth of Jesus. Kerala and Bible questions are in Malayalam (മലയാളം). Everyone gets a different mix. One try each, so pick your name and play with your PIN at the end.</p>
@@ -398,7 +397,7 @@
     </div>
   </section>
   <section id="tab-cards" class="hidden">
-    <div class="featlock lockcard"><div class="ropesanta" data-santa></div><h3>🔒 Opens on <span class="featDate">20 December</span></h3><div>This part of the app unlocks together with your Christmas friend. Until then, have a look at the gift ideas!</div><div class="count" data-cd></div></div>
+    <div class="featlock lockcard"><div class="ropesanta" data-santa></div><h3>🔒 Opens on <span class="cardsDate">25 December</span></h3><div>Wish cards open on Christmas Day at midnight. Then send your Frohe Weihnachten to everyone! 💌</div><div class="count" data-cd2></div></div>
     <div class="chero">
       <div id="heroScene"></div>
       <div class="panel">
@@ -462,6 +461,7 @@
       <div id="pinMsg"></div>
     </div>
     <div id="hostOnly">
+    <div class="card"><h2>Quiz 🎤</h2><p class="muted" id="quizState">The quiz is closed.</p><button class="btn wide" type="button" id="quizOpenBtn">Open the quiz now</button></div>
     <div class="card qr">
       <h2>Scan to join 📱</h2>
       <img src="/qr.svg" alt="QR code">
@@ -645,7 +645,7 @@ async function refresh() {
   checkRemoved();
   $("#hostOut").classList.toggle("hidden", !getPin());
   if (S.now) off = S.now - Date.now();
-  openAt = S.openAt || null; tick();
+  openAt = S.openAt || null; cardsAt = S.cardsAt || null; tick();
   if (!loadExtras.once) { loadExtras.once = true; loadExtras(); }
   if (!storyShown) { storyShown = true; let seen = null; try { seen = sessionStorage.getItem("seenStory"); } catch (e) {} if (!seen) { storyAuto = true; openStory(); } else landing(); }
   $("#budget").textContent = "Gift budget: " + S.budget;
@@ -783,7 +783,7 @@ $("#pinBtn").onclick = async () => {
 };
 
 // ---- countdown welcome ----
-let off = 0, openAt = null, slide = 0, timer = null;
+let off = 0, cardsAt = null, quizOpenFlag = false, openAt = null, slide = 0, timer = null;
 const slides = [...document.querySelectorAll(".slide")];
 $("#bars").innerHTML = slides.map(() => "<span><i></i></span>").join("");
 const isOpen = () => !openAt || Date.now() + off >= openAt;
@@ -797,8 +797,12 @@ function tick() {
   $("#lastTitle").textContent = open ? "It's time! 🎄" : `Opens on ${openLabel()}`;
   $("#lastLead").textContent = open ? "Tap your name, type your PIN and unwrap your Christmas friend." : "Come back then, tap your name, type your PIN and unwrap your Christmas friend.";
   const lc = $("#lockCard"); if (lc) { lc.classList.toggle("hidden", open || !openAt); $("#lockDate").textContent = openLabel(); }
-  const lk = !open && !!openAt && !(S && S.isHost);
-  ["draw","party","quiz","cards"].forEach(t => { const sec = $("#tab-" + t); if (t !== "draw") sec.classList.toggle("locked", lk); const tb = document.querySelector(`.tiles [data-tab="${t}"]`); if (tb) tb.classList.toggle("lockt", lk); });
+  const host = !!(S && S.isHost), nowT = Date.now() + off;
+  const lks = { draw: !open && !!openAt && !host, party: false, quiz: !host && !quizOpenFlag, cards: !host && !!cardsAt && nowT < cardsAt };
+  Object.entries(lks).forEach(([t, l]) => { if (t !== "draw") $("#tab-" + t).classList.toggle("locked", l); const tb = document.querySelector(`.tiles [data-tab="${t}"]`); if (tb) tb.classList.toggle("lockt", l); });
+  let ct = cardsAt ? Math.max(0, cardsAt - nowT) / 1000 : 0; const cp = [Math.floor(ct / 86400), Math.floor(ct % 86400 / 3600), Math.floor(ct % 3600 / 60), Math.floor(ct % 60)];
+  const chtml = cardsAt && ct > 0 ? cp.map((v, i) => `<div><b>${String(v).padStart(2, "0")}</b><small>${["days","hours","min","sec"][i]}</small></div>`).join("") : "";
+  document.querySelectorAll("[data-cd2]").forEach(el => { el.innerHTML = chtml; el.classList.toggle("hidden", !chtml); });
   document.querySelectorAll(".featDate").forEach(e => e.textContent = openLabel());
 }
 function show(n) {
@@ -936,6 +940,9 @@ function fmtWhen(d, t) {
 }
 async function loadExtras() {
   try { X = await api("/api/extras"); } catch (e) { return; }
+  quizOpenFlag = !!X.quizOpen;
+  if ($("#quizOpenBtn")) { $("#quizOpenBtn").textContent = quizOpenFlag ? "Close the quiz" : "Open the quiz now"; $("#quizState").textContent = quizOpenFlag ? "The quiz is open. Friends can play now." : "The quiz is closed. Friends see a lock until you open it."; }
+  tick();
   const P = X.party || {};
   $("#pTitle").textContent = P.title || "Christmas party";
   $("#pWhen").textContent = fmtWhen(P.date, P.time) || "To be announced";
@@ -1001,6 +1008,7 @@ document.querySelectorAll("[data-santa]").forEach(e => e.innerHTML = ROPE_SANTA)
 $("#giftLink").onclick = () => document.querySelector('.tiles [data-tab="gifts"]').click();
 $("#freshBtn").onclick = () => { if (!confirm("Forget everything saved on this phone (host PIN, who joined here) and start again?")) return; try { ["hostPin","myIds","joinDone"].forEach(k => localStorage.removeItem(k)); sessionStorage.clear(); } catch (e) {} location.reload(); };
 $("#hostOut").onclick = () => { try { localStorage.removeItem("hostPin"); } catch (e) {} location.reload(); };
+$("#quizOpenBtn").onclick = async () => { try { await api("/api/quiz/open", { open: !quizOpenFlag }); await loadExtras(); } catch (e) {} };
 </script>
 </body>
 </html>
