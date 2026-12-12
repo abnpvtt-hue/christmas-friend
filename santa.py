@@ -26,6 +26,15 @@ else:
     _open = datetime.fromisoformat(OPEN_AT)
     OPEN_TS = _open.timestamp()
     OPEN_LABEL = f"{_open.day} {_open.strftime('%B')}"
+# Wish cards open at this moment ("off" = always open)
+CARDS_AT = str(os.environ.get("CARDS_AT") or CONFIG.get("cards_at") or "2026-12-25T00:00:00+01:00").strip()
+if CARDS_AT.lower() in ("", "off", "none", "0"):
+    CARDS_TS = None
+else:
+    from datetime import datetime
+    _cards = datetime.fromisoformat(CARDS_AT)
+    CARDS_TS = _cards.timestamp()
+    CARDS_LABEL = f"{_cards.day} {_cards.strftime('%B')}"
 DATA_FILE = os.path.join(HERE, "data.json")
 PHOTO_DIR = os.path.join(HERE, "photos")
 STATIC_DIR = os.path.join(HERE, "static")
@@ -241,6 +250,14 @@ QUIZ = [  # (question, options, index of the right answer); every player gets a 
 def is_locked():
     return bool(OPEN_TS) and time.time() < OPEN_TS
 
+
+def cards_locked():
+    return bool(CARDS_TS) and time.time() < CARDS_TS
+
+
+def quiz_locked():
+    return not DATA.get("quizOpen")
+
 def card_public(c):
     to = find(c["to"]) if c["to"] != "all" else None
     return {"id": c["id"], "to": c["to"], "toName": to["name"] if to else "Everyone", "from": c["from"],
@@ -326,7 +343,7 @@ def handle(r):
                 return resp(200, {"participants": [public(p) for p in DATA["participants"]],
                                   "started": DATA["started"], "isHost": r.is_host(), "needPin": bool(HOST_PIN),
                                   "budget": BUDGET, "url": r.base_url(),
-                                  "openAt": OPEN_TS * 1000 if OPEN_TS else None, "now": time.time() * 1000})
+                                  "openAt": OPEN_TS * 1000 if OPEN_TS else None, "cardsAt": CARDS_TS * 1000 if CARDS_TS else None, "now": time.time() * 1000})
         if path == "/qr.svg":
             if not segno:
                 return err("QR library missing: run  pip install segno", 500)
@@ -335,8 +352,6 @@ def handle(r):
             return resp(200, buf.getvalue(), "image/svg+xml")
         if path == "/api/extras":
             with LOCK:
-                if is_locked() and not r.is_host():
-                    return resp(200, {"locked": True, "party": {}, "bring": [], "quizCount": QUIZ_PER_PLAYER, "board": [], "played": []})
                 board = []
                 for pid, q in DATA.get("quiz", {}).items():
                     p = find(pid)
@@ -344,11 +359,11 @@ def handle(r):
                         board.append({"name": p["name"], "photo": public(p)["photo"], "score": q["score"], "at": q["at"]})
                 board.sort(key=lambda x: (-x["score"], x["at"]))
                 return resp(200, {"party": DATA.get("party", {}), "bring": DATA.get("bring", []),
-                                  "quizCount": QUIZ_PER_PLAYER, "board": board,
+                                  "quizCount": QUIZ_PER_PLAYER, "quizOpen": bool(DATA.get("quizOpen")), "board": board,
                                   "played": list(DATA.get("quiz", {}).keys())})
         if path == "/api/cards":
             with LOCK:
-                if is_locked() and not r.is_host():
+                if cards_locked() and not r.is_host():
                     return resp(200, {"cards": [], "greetings": GREETINGS, "locked": True})
                 return resp(200, {"cards": [card_public(c) for c in reversed(DATA.get("cards", [])) if c["to"] == "all"],
                                   "greetings": GREETINGS})
@@ -403,8 +418,8 @@ def handle(r):
             return resp(200, {"you": p["name"], "friend": public(target)})
 
         if path == "/api/cards":
-            if is_locked() and not r.is_host():
-                return err(f"Patience! This opens on {OPEN_LABEL}. 🎄")
+            if cards_locked() and not r.is_host():
+                return err(f"Patience! Wish cards open on {CARDS_LABEL}. 🎄")
             cards = DATA.setdefault("cards", [])
             if len(cards) >= 500:
                 return err("The card box is full. Ask the host to delete some cards.")
@@ -432,8 +447,8 @@ def handle(r):
             return resp(200, card_public(c))
 
         if path == "/api/cards/inbox":
-            if is_locked() and not r.is_host():
-                return err(f"Patience! This opens on {OPEN_LABEL}. 🎄")
+            if cards_locked() and not r.is_host():
+                return err(f"Patience! Wish cards open on {CARDS_LABEL}. 🎄")
             p = find(str(b.get("id")))
             if not p:
                 return err("Choose your name.")
@@ -457,8 +472,8 @@ def handle(r):
             return resp(200, {"ok": True})
 
         if path == "/api/quiz/questions":
-            if is_locked() and not r.is_host():
-                return err(f"Patience! This opens on {OPEN_LABEL}. 🎄")
+            if quiz_locked() and not r.is_host():
+                return err("The quiz isn't open yet. The host will open it at the party. 🎤")
             p = find(str(b.get("id")))
             if not p:
                 return err("Choose your name.")
@@ -471,8 +486,8 @@ def handle(r):
             return resp(200, {"quiz": [{"q": QUIZ[i][0], "options": QUIZ[i][1]} for i in idx]})
 
         if path == "/api/quiz":
-            if is_locked() and not r.is_host():
-                return err(f"Patience! This opens on {OPEN_LABEL}. 🎄")
+            if quiz_locked() and not r.is_host():
+                return err("The quiz isn't open yet. The host will open it at the party. 🎤")
             p = find(str(b.get("id")))
             if not p:
                 return err("Choose your name.")
@@ -527,6 +542,10 @@ def handle(r):
             DATA["bring"] = [i for i in DATA.get("bring", []) if i["id"] != m.group(1)]
             save(DATA)
             return resp(200, {"ok": True})
+        if path == "/api/quiz/open":
+            DATA["quizOpen"] = bool(b.get("open"))
+            save(DATA)
+            return resp(200, {"ok": True, "quizOpen": DATA["quizOpen"]})
         if path == "/api/quiz/reset":
             DATA["quiz"] = {}
             DATA["quizQs"] = {}
