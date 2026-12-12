@@ -245,6 +245,7 @@
   .prize { margin:10px 0 4px; padding:10px 14px; border-radius:16px; background:linear-gradient(135deg,#fff3c4,#fde8dc); font-weight:600; font-size:14px; }
   #quizPlay, #quizPlay *, #qReview, #qReview * { font-family:Poppins, "Noto Sans Malayalam", "Manjari", sans-serif !important; }
   #quizPlay .opt, #qReview .opt { line-height:1.5; }
+  .linkbtn { border:0; background:none; color:var(--soft); text-decoration:underline; font:500 12px Poppins,sans-serif; cursor:pointer; padding:6px 2px; }
   .glist { display:grid; gap:8px; margin-top:10px; }
   .gi { display:flex; gap:12px; align-items:center; padding:10px 12px; border-radius:18px; background:var(--t1); }
   .gi.t2 { background:var(--t2); } .gi.t3 { background:var(--t3); } .gi.t4 { background:var(--t4); }
@@ -484,12 +485,13 @@
     </div>
   </section>
 </main>
-<footer>Christmas 2026 @Dortmund · Gifts between €10 and €15 · Keep it secret!</footer>
+<footer>Christmas 2026 @Dortmund · Gifts between €10 and €15 · Keep it secret!<br><button type="button" class="linkbtn" id="freshBtn">Not you? Start fresh on this phone</button> <button type="button" class="linkbtn hidden" id="hostOut">· Log out as host</button></footer>
 </div>
 
 <div class="joinpage hidden" id="joinPage" aria-label="Join">
   <div class="jwrap">
     <div class="jtop"><div class="ropesanta jsanta" data-santa></div><div><small>Christmas 2026 @Dortmund</small><h2>Join the Secret Santa</h2><p>Add yourself with a photo, your name and a few gift ideas. It takes one minute.</p></div></div>
+    <div class="msg err hidden" id="joinNote" style="margin:16px 20px 0">The host removed your profile. Please add yourself again 👇</div>
     <div id="joinSlot"></div>
     <button class="btn ghost wide" type="button" id="joinSkip">I'm already on the list</button>
   </div>
@@ -622,8 +624,25 @@ document.querySelectorAll(".tiles button").forEach(b => b.onclick = () => {
   $("#tab-"+b.dataset.tab).scrollIntoView({ behavior:"smooth", block:"start" });
 });
 
+const myIds = () => { try { return JSON.parse(localStorage.getItem("myIds") || "[]"); } catch (e) { return []; } };
+const setMyIds = a => { try { localStorage.setItem("myIds", JSON.stringify(a)); } catch (e) {} };
+const addMyId = id => { const a = myIds(); if (!a.includes(id)) { a.push(id); setMyIds(a); } };
+function checkRemoved() {
+  const mine = myIds(); if (!mine.length || !S || S.isHost) return;
+  const ids = new Set(S.participants.map(p => p.id)), left = mine.filter(id => ids.has(id));
+  if (left.length === mine.length) return;
+  setMyIds(left);
+  if (!left.length && !S.started) {
+    try { localStorage.removeItem("joinDone"); } catch (e) {}
+    $("#joinNote").classList.remove("hidden");
+    if (!$("#story").classList.contains("hidden")) return;
+    openJoin();
+  }
+}
 async function refresh() {
   try { S = await api("/api/state"); } catch (e) { return; }
+  checkRemoved();
+  $("#hostOut").classList.toggle("hidden", !getPin());
   if (S.now) off = S.now - Date.now();
   openAt = S.openAt || null; tick();
   if (!loadExtras.once) { loadExtras.once = true; loadExtras(); }
@@ -676,6 +695,7 @@ window.draw = async id => {
   if (pin === null) return;
   try {
     const r = await api("/api/draw", {id, pin});
+    addMyId(id);
     $("#pinAsk").classList.add("hidden");
     $("#youName").textContent = r.you;
     const f = r.friend;
@@ -735,7 +755,7 @@ $("#addForm").onsubmit = async e => {
   $("#addBtn").disabled = true;
   try {
     const p = await api("/api/participants", {name: $("#name").value, desc: $("#desc").value, pin: $("#newpin").value, photo: photoData});
-    msg("#addMsg", `${p.name} is in! 🎉`, true); if (!$("#joinPage").classList.contains("hidden")) setTimeout(() => closeJoin("draw"), 1400);
+    addMyId(p.id); $("#joinNote").classList.add("hidden"); msg("#addMsg", `${p.name} is in! 🎉`, true); if (!$("#joinPage").classList.contains("hidden")) setTimeout(() => closeJoin("draw"), 1400);
     e.target.reset(); photoData = null;
     $("#preview").outerHTML = `<div class="avatar" id="preview">📷</div>`;
     refresh();
@@ -978,6 +998,8 @@ setInterval(refresh, 4000);
 const ROPE_SANTA = `<svg viewBox="0 0 130 240" aria-hidden="true"><g class="rs-swing"><path d="M66 -40 C66 40 68 96 64 150 C61 190 46 212 30 226" stroke="#c98a3a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M66 -40 C66 40 68 96 64 150 C61 190 46 212 30 226" stroke="#8f5a22" stroke-width="6" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/><g class="rs-legs"><path d="M52 168 q22 -6 34 6 l4 24 h-12 l-3 -16 q-12 -2 -22 4 z" fill="#d8323f"/><path d="M58 176 q20 -2 30 12 l2 18 h-10 l-2 -12 q-10 -4 -20 0 z" fill="#c22a36"/><rect x="76" y="196" width="18" height="7" rx="3" fill="#fff"/><rect x="72" y="202" width="22" height="7" rx="3" fill="#fff"/><path d="M78 202 h18 q10 0 10 8 h-28 z" fill="#1f2430"/><path d="M74 208 h18 q10 0 10 8 h-28 z" fill="#2a2f3a"/></g><path d="M32 118 q-6 30 8 52 q22 10 40 -2 q8 -26 -2 -50 q-22 -10 -46 0 z" fill="#e23a47"/><path d="M36 150 h44 v9 h-44 z" fill="#1f2430"/><rect x="52" y="148" width="12" height="13" rx="2" fill="none" stroke="#e9b949" stroke-width="3"/><path d="M56 120 v30" stroke="#fff" stroke-width="5"/><path d="M38 124 q8 -26 22 -40" stroke="#e23a47" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M76 126 q-2 -10 -8 -18" stroke="#e23a47" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="61" cy="80" r="7" fill="#f6d2b8"/><circle cx="68" cy="104" r="7" fill="#f6d2b8"/><g class="rs-head"><path d="M20 92 q-8 -30 18 -36 q22 -2 26 18 z" fill="#e23a47"/><path d="M22 70 q-10 4 -12 18" stroke="#e23a47" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="10" cy="92" r="6" fill="#fff"/><ellipse cx="42" cy="76" rx="22" ry="6" fill="#fff"/><circle cx="42" cy="92" r="16" fill="#f6d2b8"/><path d="M24 94 q0 32 20 34 q20 -2 20 -34 q-8 12 -20 10 q-12 2 -20 -10 z" fill="#fff"/><ellipse cx="37" cy="101" rx="7" ry="4" fill="#fff"/><ellipse cx="49" cy="101" rx="7" ry="4" fill="#fff"/><circle cx="43" cy="97" r="3.5" fill="#f0a58a"/><circle cx="36" cy="89" r="2" fill="#1f2430"/><circle cx="50" cy="89" r="2" fill="#1f2430"/><circle cx="30" cy="95" r="3" fill="#f5a3a3" opacity=".7"/><circle cx="56" cy="95" r="3" fill="#f5a3a3" opacity=".7"/><path d="M39 108 q4 4 8 0" stroke="#c0505a" stroke-width="2" fill="none" stroke-linecap="round"/></g></g></svg>`;
 document.querySelectorAll("[data-santa]").forEach(e => e.innerHTML = ROPE_SANTA);
 $("#giftLink").onclick = () => document.querySelector('.tiles [data-tab="gifts"]').click();
+$("#freshBtn").onclick = () => { if (!confirm("Forget everything saved on this phone (host PIN, who joined here) and start again?")) return; try { ["hostPin","myIds","joinDone"].forEach(k => localStorage.removeItem(k)); sessionStorage.clear(); } catch (e) {} location.reload(); };
+$("#hostOut").onclick = () => { try { localStorage.removeItem("hostPin"); } catch (e) {} location.reload(); };
 </script>
 </body>
 </html>
