@@ -154,6 +154,11 @@
   @media (prefers-reduced-motion: reduce) { .herotree * { animation:none !important; } }
   .slide .ropesanta { right:4%; top:0; width:120px; height:220px; }
   @media (prefers-reduced-motion: reduce) { .rs-swing, .rs-legs, .rs-head { animation:none; } }
+  section > .featlock { display:none; }
+  section.locked > .featlock { display:block; }
+  section.locked > :not(.featlock) { display:none !important; }
+  .tiles button.lockt { position:relative; }
+  .tiles button.lockt::after { content:"🔒"; position:absolute; top:10px; right:12px; font-size:16px; }
   .lockcard h3 { margin:0 0 4px; font-size:18px; } .lockcard .count { margin-top:12px; }
   .lockcard .count div { padding:8px 2px; } .lockcard .count b { font-size:22px; }
   .cdbtn { margin-left:auto; border:0; background:var(--t1); color:#2c5be0; font:600 13px Poppins,sans-serif; padding:8px 12px; border-radius:99px; cursor:pointer; min-height:40px; }
@@ -342,6 +347,7 @@
     <div class="card gcat"><h2>🍳 Tasty</h2><div class="glist"><div class="gi t4"><span>🌶️</span><div><b>Hot sauce or spice set</b><small>For people who love cooking</small></div></div><div class="gi t4"><span>🍪</span><div><b>Christmas cookies</b><small>Homemade Plätzchen or Lebkuchen in a nice tin</small></div></div><div class="gi t4"><span>🍷</span><div><b>Mulled wine kit</b><small>A bottle of Glühwein plus spices and a mug</small></div></div><div class="gi t4"><span>📒</span><div><b>Notebook and nice pen</b><small>For plans, doodles or a diary</small></div></div></div></div>
   </section>
   <section id="tab-party" class="hidden">
+    <div class="featlock lockcard"><div class="ropesanta" data-santa></div><h3>🔒 Opens on <span class="featDate">20 December</span></h3><div>This part of the app unlocks together with your Christmas friend. Until then, have a look at the gift ideas!</div><div class="count" data-cd></div></div>
     <div class="party">
       <h2 id="pTitle">Christmas party</h2>
       <div class="prow"><span class="ic">📅</span><div><small>When</small><b id="pWhen">To be announced</b></div></div>
@@ -360,9 +366,10 @@
     </div>
   </section>
   <section id="tab-quiz" class="hidden">
+    <div class="featlock lockcard"><div class="ropesanta" data-santa></div><h3>🔒 Opens on <span class="featDate">20 December</span></h3><div>This part of the app unlocks together with your Christmas friend. Until then, have a look at the gift ideas!</div><div class="count" data-cd></div></div>
     <div class="card" id="quizStart">
       <h2>Christmas quiz</h2>
-      <p class="muted">15 random questions about Christmas in Germany, Christmas in Kerala and the birth of Jesus. Kerala and Bible questions are in Malayalam (മലയാളം). Everyone gets a different mix. One try each, so pick your name and play with your PIN at the end.</p>
+      <p class="muted">20 random questions (from 100) about Christmas in Germany, Christmas in Kerala and the birth of Jesus. Kerala and Bible questions are in Malayalam (മലയാളം). Everyone gets a different mix. One try each, so pick your name and play with your PIN at the end.</p>
       <div class="prize">🏆 The top scorer wins a gift at the party!</div>
       <label for="quizWho">Who is playing?</label>
       <select id="quizWho" style="width:100%;min-height:48px;border-radius:16px;border:0;background:var(--bg);font:16px Poppins,sans-serif;padding:0 12px"></select>
@@ -389,6 +396,7 @@
     </div>
   </section>
   <section id="tab-cards" class="hidden">
+    <div class="featlock lockcard"><div class="ropesanta" data-santa></div><h3>🔒 Opens on <span class="featDate">20 December</span></h3><div>This part of the app unlocks together with your Christmas friend. Until then, have a look at the gift ideas!</div><div class="count" data-cd></div></div>
     <div class="chero">
       <div id="heroScene"></div>
       <div class="panel">
@@ -768,6 +776,9 @@ function tick() {
   $("#lastTitle").textContent = open ? "It's time! 🎄" : `Opens on ${openLabel()}`;
   $("#lastLead").textContent = open ? "Tap your name, type your PIN and unwrap your Christmas friend." : "Come back then, tap your name, type your PIN and unwrap your Christmas friend.";
   const lc = $("#lockCard"); if (lc) { lc.classList.toggle("hidden", open || !openAt); $("#lockDate").textContent = openLabel(); }
+  const lk = !open && !!openAt && !(S && S.isHost);
+  ["draw","party","quiz","cards"].forEach(t => { const sec = $("#tab-" + t); if (t !== "draw") sec.classList.toggle("locked", lk); const tb = document.querySelector(`.tiles [data-tab="${t}"]`); if (tb) tb.classList.toggle("lockt", lk); });
+  document.querySelectorAll(".featDate").forEach(e => e.textContent = openLabel());
 }
 function show(n) {
   slide = Math.max(0, Math.min(slides.length - 1, n));
@@ -912,7 +923,7 @@ async function loadExtras() {
   $("#pNotes").textContent = P.notes || ""; $("#pNotesRow").classList.toggle("hidden", !P.notes);
   $("#partyEdit").classList.toggle("hidden", !(S && S.isHost));
   if (S && S.isHost && !loadExtras.filled) { loadExtras.filled = true; $("#peTitle").value = P.title || ""; $("#peDate").value = P.date || ""; $("#peTime").value = P.time || ""; $("#pePlace").value = P.place || ""; $("#peNotes").value = P.notes || ""; }
-  $("#board").innerHTML = (X.board || []).map((r, i) => `<div><span class="rank">${["🥇","🥈","🥉"][i] || i + 1}</span>${r.photo ? `<img class="avatar" src="${esc(r.photo)}" alt="">` : `<div class="avatar">${initials(r.name)}</div>`}<span class="nm">${esc(r.name)}</span><span class="sc2">${r.score} / ${(X.quizCount || 15)}</span></div>`).join("") || `<p class="muted">Nobody has played yet. Be the first!</p>`;
+  $("#board").innerHTML = (X.board || []).map((r, i) => `<div><span class="rank">${["🥇","🥈","🥉"][i] || i + 1}</span>${r.photo ? `<img class="avatar" src="${esc(r.photo)}" alt="">` : `<div class="avatar">${initials(r.name)}</div>`}<span class="nm">${esc(r.name)}</span><span class="sc2">${r.score} / ${(X.quizCount || 20)}</span></div>`).join("") || `<p class="muted">Nobody has played yet. Be the first!</p>`;
   $("#quizReset").classList.toggle("hidden", !(S && S.isHost) || !(X.board || []).length);
   const sel = $("#quizWho"), keep = sel.value, ppl = (S && S.participants) || [];
   const opts = ppl.map(p => `<option value="${esc(p.id)}">${esc(p.name)}${X.played.includes(p.id) ? " (played)" : ""}</option>`).join("");
