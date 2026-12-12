@@ -132,8 +132,8 @@ GREETINGS = ["Frohe Weihnachten!", "Fröhliche Weihnachten!", "Frohes Fest!", "S
 MAX_WORDS = 200
 
 
-QUIZ_PER_PLAYER = 15
-QUIZ = [  # (question, options, index of the right answer); every player gets a random 15. Kerala and Bible questions are in Malayalam.
+QUIZ_PER_PLAYER = 20
+QUIZ = [  # (question, options, index of the right answer); every player gets a random 20 of these 100. Kerala and Bible questions are in Malayalam.
     ("On which day do German children put out their boots for Nikolaus?", ["1 December", "6 December", "24 December", "6 January"], 1),
     ("When are presents usually opened in Germany?", ["Christmas Eve (24 Dec)", "Christmas Day (25 Dec)", "New Year's Eve", "6 January"], 0),
     ("Who brings the presents in many German homes, especially in the south and west?", ["The Christkind", "Father Frost", "The Easter Bunny", "Befana"], 0),
@@ -146,6 +146,24 @@ QUIZ = [  # (question, options, index of the right answer); every player gets a 
     ("The song \"O Tannenbaum\" is about a...", ["Snowman", "Fir tree", "Reindeer", "Bell"], 1),
     ("Which days are public holidays for Christmas in Germany?", ["Only 24 December", "25 and 26 December", "24 to 31 December", "Only 6 January"], 1),
     ("Where did the tradition of the decorated Christmas tree begin?", ["Germany", "USA", "Italy", "Finland"], 0),
+    ("What is Christmas Eve called in German?", ["Nikolaustag", "Fasching", "Silvester", "Heiligabend"], 3),
+    ("What are \"Plätzchen\"?", ["Christmas cookies", "Carol singers", "Wrapping paper", "Candles"], 0),
+    ("What is a \"Feuerzangenbowle\"?", ["A punch with a burning rum-soaked sugar loaf", "A cake shaped like a log", "A Christmas card", "A wooden toy train"], 0),
+    ("A classic, simple Christmas Eve dinner in many German homes is...", ["Tacos", "Pizza", "Sausages with potato salad", "Sushi"], 2),
+    ("Which bird is a traditional German Christmas Day roast?", ["Pigeon", "Ostrich", "Chicken", "Goose"], 3),
+    ("On which date is Dreikönigstag (Epiphany)?", ["26 December", "1 January", "6 January", "2 February"], 2),
+    ("The Erzgebirge region is famous for which Christmas craft?", ["Chocolate figures", "Glass baubles", "Wooden nutcrackers and incense smokers", "Paper stars"], 2),
+    ("What is a \"Schwibbogen\"?", ["An arch-shaped candle holder for the window", "A sledge", "A Christmas song", "A sweet bread"], 0),
+    ("The Advent calendar tradition comes from which country?", ["France", "Germany", "Spain", "Norway"], 1),
+    ("In which year was \"Stille Nacht\" first sung?", ["1718", "1618", "1818", "1918"], 2),
+    ("The song \"Leise rieselt der Schnee\" is about...", ["A shining star", "Quietly falling snow", "A loud bell", "A Christmas goose"], 1),
+    ("What is \"Silvester\" in Germany?", ["A Christmas cake", "Christmas Eve", "New Year's Eve", "St Nicholas Day"], 2),
+    ("Cologne's main Christmas market stands next to which famous building?", ["Cologne Cathedral", "Brandenburg Gate", "The Reichstag", "Neuschwanstein Castle"], 0),
+    ("What is \"Lametta\"?", ["A wooden angel", "A hot drink", "A Christmas biscuit", "Tinsel for the Christmas tree"], 3),
+    ("About how tall is Dortmund's giant Christmas tree?", ["About 5 metres", "About 100 metres", "About 10 metres", "About 45 metres"], 3),
+    ("What is a \"Krippe\"?", ["A nativity crib", "A candle", "A Christmas market stall", "A sleigh"], 0),
+    ("What is a \"Bunter Teller\"?", ["A plate of sweets, nuts and cookies", "A painted Christmas plate on the wall", "A colourful tablecloth", "A Christmas board game"], 0),
+    ("What is the German word for Christmas market?", ["Wochenmarkt", "Supermarkt", "Flohmarkt", "Weihnachtsmarkt"], 3),
     ("1883-ൽ ഇന്ത്യയിലെ ആദ്യത്തെ ക്രിസ്മസ് കേക്ക് ഉണ്ടാക്കിയത് കേരളത്തിലെ ഏത് പട്ടണത്തിലാണെന്ന് പറയപ്പെടുന്നു?", ["തലശ്ശേരി", "കൊച്ചി", "ആലപ്പുഴ", "മൂന്നാർ"], 0),
     ("AD 52-ൽ കേരളത്തിൽ എത്തിയതായി വിശ്വസിക്കപ്പെടുന്ന അപ്പോസ്തലൻ ആര്?", ["വിശുദ്ധ പത്രോസ്", "മാർ തോമാശ്ലീഹാ", "വിശുദ്ധ പൗലോസ്", "വിശുദ്ധ യോഹന്നാൻ"], 1),
     ("ക്രിസ്മസിന് കേരളത്തിലെ കുടുംബങ്ങൾ ഒരുക്കുന്ന തിരുപ്പിറവി രംഗത്തിന്റെ പേര് എന്ത്?", ["പുൽക്കൂട്", "പൂക്കളം", "ചെണ്ട", "കോലം"], 0),
@@ -156,6 +174,26 @@ QUIZ = [  # (question, options, index of the right answer); every player gets a 
     ("ക്രിസ്മസിന് പല കേരള കുടുംബങ്ങളും വീട്ടിൽ ഉണ്ടാക്കുന്ന പാനീയം ഏത്?", ["ലസ്സി", "വീട്ടിലുണ്ടാക്കുന്ന മുന്തിരി വൈൻ", "ചായ ലാറ്റെ", "ഇളനീർ"], 1),
     ("പല കേരള ക്രൈസ്തവരും ക്രിസ്മസിന് മുമ്പ് നോമ്പ് നോക്കുന്നു. ഈ നോമ്പ് എത്ര ദിവസമാണ്?", ["7 ദിവസം", "12 ദിവസം", "25 ദിവസം", "40 ദിവസം"], 2),
     ("\"Christmas greetings\" മലയാളത്തിൽ എങ്ങനെ പറയും?", ["ക്രിസ്മസ് ആശംസകൾ", "ക്രിസ്മസ് മുബാറക്", "ക്രിസ്മസ് വണക്കം", "ക്രിസ്മസ് ബധായി"], 0),
+    ("ക്രിസ്മസ് രാത്രികളിൽ വീടുകൾ തോറും പാട്ടുപാടി പോകുന്ന സംഘത്തെ എന്ത് വിളിക്കുന്നു?", ["ഒപ്പന സംഘം", "തിരുവാതിര സംഘം", "കരോൾ സംഘം", "ചെണ്ടമേളം"], 2),
+    ("ക്രിസ്മസ് രാവിലെ പ്രത്യേക കുർബാന സാധാരണ എപ്പോഴാണ്?", ["വൈകുന്നേരം 4 മണിക്ക്", "അർദ്ധരാത്രി", "ഉച്ചയ്ക്ക്", "പിറ്റേന്ന് രാത്രി"], 1),
+    ("കേരള ക്രിസ്മസ് വിരുന്നിലെ പ്രശസ്തമായ ബീഫ് വിഭവം ഏത്?", ["ബട്ടർ ചിക്കൻ", "പനീർ ടിക്ക", "ബീഫ് ഉലർത്തിയത്", "ചോലെ ബട്ടൂര"], 2),
+    ("കുട്ടനാട്ടിലെ ക്രിസ്മസ് വിരുന്നിൽ പ്രശസ്തമായ വിഭവം ഏത്?", ["താറാവ് റോസ്റ്റ്", "മട്ടൺ ബിരിയാണി", "ഫിഷ് ആൻഡ് ചിപ്സ്", "പാവ് ഭാജി"], 0),
+    ("അപ്പം ഉണ്ടാക്കാൻ പ്രധാനമായും ഉപയോഗിക്കുന്ന മാവ് ഏത്?", ["അരിമാവ്", "ഗോതമ്പ് മാവ്", "കടലമാവ്", "റാഗി മാവ്"], 0),
+    ("1883-ൽ തലശ്ശേരിയിൽ ആദ്യത്തെ ക്രിസ്മസ് കേക്ക് ഉണ്ടാക്കിയ ബേക്കർ ആര്?", ["മാമ്പള്ളി ബാപ്പു", "കുഞ്ഞാലി മരക്കാർ", "രാജാ രവിവർമ്മ", "ഇട്ടി അച്യുതൻ"], 0),
+    ("കേരളത്തിലെ സുറിയാനി ക്രിസ്ത്യാനികളെ പരമ്പരാഗതമായി എന്ത് വിളിക്കുന്നു?", ["നമ്പൂതിരിമാർ", "നസ്രാണികൾ", "മാപ്പിളമാർ", "ചെട്ടിമാർ"], 1),
+    ("മാർ തോമാശ്ലീഹാ കേരളത്തിൽ വന്നിറങ്ങിയതായി വിശ്വസിക്കപ്പെടുന്ന സ്ഥലം?", ["വയനാട്", "കൊടുങ്ങല്ലൂർ (മുസിരിസ്)", "കോവളം", "മൂന്നാർ"], 1),
+    ("യേശുവിന്റെ ജനനത്തെ മലയാളത്തിൽ എന്ത് പറയുന്നു?", ["പെന്തക്കുസ്ത", "ഉയിർപ്പ്", "ഓണം", "തിരുപ്പിറവി"], 3),
+    ("ക്രിസ്മസിന് മുമ്പുള്ള 25 നോമ്പ് തുടങ്ങുന്നത് എന്നാണ്?", ["ഡിസംബർ 15", "ഡിസംബർ 1", "നവംബർ 1", "ജനുവരി 1"], 1),
+    ("പ്ലം കേക്കിനുള്ള ഉണക്കപ്പഴങ്ങൾ ആഴ്ചകൾക്ക് മുമ്പേ എന്തിലാണ് കുതിർക്കുന്നത്?", ["റം അല്ലെങ്കിൽ വൈൻ", "പാൽ", "തൈര്", "തേങ്ങാവെള്ളം"], 0),
+    ("നക്ഷത്ര വിളക്ക് പരമ്പരാഗതമായി ഉണ്ടാക്കുന്നത് എന്തുകൊണ്ട്?", ["മുളയും വർണ്ണക്കടലാസും", "ഇരുമ്പും ഗ്ലാസും", "മരവും തുണിയും", "പ്ലാസ്റ്റിക് മാത്രം"], 0),
+    ("ക്രിസ്മസിന് ഉണ്ടാക്കുന്ന, പൂവിന്റെ ആകൃതിയുള്ള മൊരിഞ്ഞ പലഹാരം?", ["ഉണ്ണിയപ്പം", "അച്ചപ്പം", "പഴംപൊരി", "ലഡ്ഡു"], 1),
+    ("ക്രിസ്മസ് വരുന്നത് ഏത് മലയാള മാസത്തിലാണ്?", ["ധനു", "കർക്കടകം", "ചിങ്ങം", "മേടം"], 0),
+    ("ആവിയിൽ വേവിക്കുന്ന, മധുരമുള്ള വട്ടത്തിലുള്ള അരിക്കേക്ക്?", ["ദോശ", "ഇടിയപ്പം", "പുട്ട്", "വട്ടയപ്പം"], 3),
+    ("മാർ തോമാശ്ലീഹായുടെ പ്രശസ്തമായ മലമുകളിലെ തീർത്ഥാടന കേന്ദ്രം?", ["ഗുരുവായൂർ", "ശബരിമല", "മലയാറ്റൂർ", "പൊന്മുടി"], 2),
+    ("അപ്പത്തിനൊപ്പം കഴിക്കുന്ന സ്റ്റൂവിന് ക്രീമി രുചി നൽകുന്നത് എന്ത്?", ["ചീസ്", "തൈര്", "തേങ്ങാപ്പാൽ", "തക്കാളി"], 2),
+    ("പുൽക്കൂട് പരമ്പരാഗതമായി ഉണ്ടാക്കുന്നത് എന്തുകൊണ്ട്?", ["ഗ്ലാസും ഇരുമ്പും", "വൈക്കോലും മുളയും", "ഇഷ്ടികയും സിമന്റും", "മണലും കല്ലും"], 1),
+    ("പുതുവത്സര രാവിൽ ഫോർട്ട് കൊച്ചിയിൽ കത്തിക്കുന്ന വലിയ രൂപം?", ["പപ്പാഞ്ഞി", "തെയ്യം", "മഹാബലി", "രാവണൻ"], 0),
+    ("ക്രിസ്മസ് അവധിക്ക് മുമ്പ് കേരളത്തിലെ സ്കൂളുകളിൽ സാധാരണ നടക്കുന്നത്?", ["വാർഷിക പരീക്ഷ", "ക്രിസ്മസ് പരീക്ഷ", "പ്രവേശന പരീക്ഷ", "ഓണപ്പരീക്ഷ"], 1),
     ("യേശു ജനിച്ചത് ഏത് പട്ടണത്തിലാണ്? (മത്തായി 2:1, ലൂക്കാ 2:4-7)", ["നസറത്ത്", "ജറുസലേം", "ബേത്ലഹേം", "ജെറീക്കോ"], 2),
     ("യേശുവിന്റെ അമ്മയുടെ പേര് എന്ത്? (ലൂക്കാ 1:27)", ["മറിയം", "മാർത്ത", "എലിസബത്ത്", "സാറാ"], 0),
     ("മറിയത്തിന് ഒരു മകൻ ജനിക്കുമെന്ന് അറിയിച്ച ദൂതൻ ആര്? (ലൂക്കാ 1:26-31)", ["മിഖായേൽ", "ഗബ്രിയേൽ", "റഫായേൽ", "ഊറിയേൽ"], 1),
@@ -169,13 +207,39 @@ QUIZ = [  # (question, options, index of the right answer); every player gets a 
     ("യൗസേപ്പും മറിയവും ബേത്ലഹേമിലേക്ക് യാത്ര ചെയ്തത് എന്തിന്? (ലൂക്കാ 2:1-4)", ["ഒരു വിവാഹത്തിന്", "അഗസ്റ്റസ് സീസർ കല്പിച്ച ജനസംഖ്യാ കണക്കെടുപ്പിന്", "ദേവാലയം സന്ദർശിക്കാൻ", "സാധനങ്ങൾ വിൽക്കാൻ"], 1),
     ("യൗസേപ്പും മറിയവും ഏത് പട്ടണത്തിൽ നിന്നാണ് ബേത്ലഹേമിലേക്ക് പോയത്? (ലൂക്കാ 2:4)", ["നസറത്ത്", "കഫർണാം", "ബഥാനിയ", "ജറുസലേം"], 0),
     ("\"ഇമ്മാനുവേൽ\" എന്ന പേരിന്റെ അർത്ഥം എന്ത്? (മത്തായി 1:23)", ["സമാധാനത്തിന്റെ രാജകുമാരൻ", "ദൈവം നമ്മോടുകൂടെ", "ദാവീദിന്റെ പുത്രൻ", "ലോകത്തിന്റെ പ്രകാശം"], 1),
+    ("മറിയത്തിന്റെ ബന്ധുവും സ്നാപക യോഹന്നാന്റെ അമ്മയും ആര്? (ലൂക്കാ 1:36, 1:57-60)", ["മാർത്ത", "അന്ന", "സാറാ", "എലിസബത്ത്"], 3),
+    ("എലിസബത്തിന്റെ ഭർത്താവ് ആര്? (ലൂക്കാ 1:5)", ["യൗസേപ്പ്", "ഏലി", "ശിമയോൻ", "സഖറിയാ"], 3),
+    ("മറിയത്തെ ഭാര്യയായി സ്വീകരിക്കാൻ ദൂതൻ യൗസേപ്പിനോട് പറഞ്ഞത് എങ്ങനെ? (മത്തായി 1:20)", ["ഒരു ഇടയനിലൂടെ", "ദേവാലയത്തിൽ വെച്ച്", "സ്വപ്നത്തിൽ", "ഒരു കത്തിലൂടെ"], 2),
+    ("കുഞ്ഞിന് 'യേശു' എന്ന് പേരിടാൻ ദൂതൻ പറഞ്ഞ കാരണം? (മത്തായി 1:21)", ["അവൻ തന്റെ ജനത്തെ അവരുടെ പാപങ്ങളിൽ നിന്ന് രക്ഷിക്കും", "അത് മുത്തച്ഛന്റെ പേരായിരുന്നു", "അത് ഒരു നക്ഷത്രത്തിന്റെ പേരായിരുന്നു", "രാജാവ് കല്പിച്ചു"], 0),
+    ("യൗസേപ്പ് ഏത് രാജാവിന്റെ വംശത്തിൽ പെട്ടവനായിരുന്നു? (ലൂക്കാ 2:4)", ["ഹേറോദേസ്", "ഫറവോ", "ദാവീദ്", "സാവൂൾ"], 2),
+    ("ബേത്ലഹേമിനെ ബൈബിളിൽ എന്ത് വിളിക്കുന്നു? (ലൂക്കാ 2:4, 2:11)", ["സമാധാനത്തിന്റെ പട്ടണം", "ദാവീദിന്റെ പട്ടണം", "രാജാക്കന്മാരുടെ പട്ടണം", "വിശുദ്ധ നഗരം"], 1),
+    ("ജനിച്ച ഉടനെ മറിയം ഉണ്ണിയേശുവിനെ എന്തിൽ പൊതിഞ്ഞു? (ലൂക്കാ 2:7)", ["ഇലകളിൽ", "തുണിയിൽ (പിള്ളക്കച്ചയിൽ)", "പട്ടുവസ്ത്രത്തിൽ", "ആട്ടിൻതോലിൽ"], 1),
+    ("ഇടയന്മാർ കേട്ട ദൂതഗണത്തിന്റെ ഗീതം ഏത്? (ലൂക്കാ 2:14)", ["ഓശാന, ഓശാന", "ഹല്ലേലൂയ്യാ, ഉയിർത്തെഴുന്നേറ്റു", "അത്യുന്നതങ്ങളിൽ ദൈവത്തിന് മഹത്വം", "കർത്താവ് എന്റെ ഇടയൻ"], 2),
+    ("ദൂതൻ ഇടയന്മാരോട് ആദ്യം പറഞ്ഞത് എന്ത്? (ലൂക്കാ 2:10)", ["ഉറങ്ങുക", "ആടുകളെ എണ്ണുക", "ഭയപ്പെടേണ്ട", "എഴുന്നേറ്റ് ഓടുക"], 2),
+    ("ജ്ഞാനികൾ എവിടെ നിന്നാണ് ജറുസലേമിൽ എത്തിയത്? (മത്തായി 2:1)", ["വടക്കുനിന്ന്", "കിഴക്കുനിന്ന്", "പടിഞ്ഞാറുനിന്ന്", "കടലിൽ നിന്ന്"], 1),
+    ("ജ്ഞാനികൾ ഹേറോദേസിന്റെ അടുത്തേക്ക് മടങ്ങാതിരുന്നത് എന്തുകൊണ്ട്? (മത്തായി 2:12)", ["മഴ പെയ്തതുകൊണ്ട്", "സ്വപ്നത്തിൽ മുന്നറിയിപ്പ് ലഭിച്ചതുകൊണ്ട്", "ഒട്ടകങ്ങൾ ക്ഷീണിച്ചതുകൊണ്ട്", "വഴി തെറ്റിയതുകൊണ്ട്"], 1),
+    ("ദേവാലയത്തിൽ ഉണ്ണിയേശുവിനെ കൈകളിലെടുത്ത് ദൈവത്തെ സ്തുതിച്ച നീതിമാൻ ആര്? (ലൂക്കാ 2:25-28)", ["നിക്കോദേമോസ്", "ലാസർ", "സഖറിയാ", "ശിമയോൻ"], 3),
+    ("ദേവാലയത്തിൽ വെച്ച് ഉണ്ണിയേശുവിനെക്കുറിച്ച് സംസാരിച്ച പ്രവാചകി ആര്? (ലൂക്കാ 2:36-38)", ["റൂത്ത്", "ദെബോറാ", "മിറിയാം", "അന്ന"], 3),
+    ("എത്രാം ദിവസമാണ് ഉണ്ണിക്ക് 'യേശു' എന്ന് പേരിട്ടത്? (ലൂക്കാ 2:21)", ["മൂന്നാം ദിവസം", "ഒന്നാം ദിവസം", "നാല്പതാം ദിവസം", "എട്ടാം ദിവസം"], 3),
+    ("ദേവാലയത്തിൽ സമർപ്പിച്ചപ്പോൾ അർപ്പിച്ച ബലി എന്ത്? (ലൂക്കാ 2:24)", ["ഒരു ജോടി ചെങ്ങാലിപ്രാവുകൾ അല്ലെങ്കിൽ രണ്ട് പ്രാവിൻകുഞ്ഞുങ്ങൾ", "ഒരു കാള", "സ്വർണ്ണനാണയങ്ങൾ", "ഏഴ് ആടുകൾ"], 0),
+    ("മിശിഹാ ബേത്ലഹേമിൽ ജനിക്കുമെന്ന് പ്രവചിച്ച പ്രവാചകൻ ആര്? (മത്തായി 2:5-6, മീഖാ 5:2)", ["ഏലിയാ", "മീഖാ", "യോനാ", "മോശ"], 1),
+    ("'കന്യക ഗർഭം ധരിച്ച് ഒരു പുത്രനെ പ്രസവിക്കും' എന്ന് പ്രവചിച്ചത് ആര്? (മത്തായി 1:22-23, ഏശയ്യാ 7:14)", ["ജെറമിയാ", "ഏശയ്യാ (യെശയ്യാവ്)", "ദാനിയേൽ", "ആമോസ്"], 1),
     ("Which reindeer has a red nose?", ["Dasher", "Comet", "Rudolph", "Blitzen"], 2),
     ("\"Stille Nacht\" (Silent Night) was first performed in which country?", ["Germany", "Switzerland", "Austria", "Poland"], 2),
     ("What does \"Frohe Weihnachten\" mean?", ["Happy New Year", "Merry Christmas", "Silent night", "Good luck"], 1),
     ("Which Christmas film stars Kevin McCallister?", ["Elf", "Home Alone", "The Polar Express", "Love Actually"], 1),
     ("What colour is the Grinch?", ["Red", "Blue", "Green", "Purple"], 2),
+    ("Which country sends a Christmas tree to London's Trafalgar Square every year?", ["Finland", "Norway", "Canada", "Germany"], 1),
+    ("How many reindeer pull Santa's sleigh, counting Rudolph?", ["9", "6", "8", "12"], 0),
+    ("The poinsettia Christmas plant originally comes from...", ["China", "Mexico", "Egypt", "Sweden"], 1),
+    ("St Nicholas lived in Myra. Which country is that in today?", ["Russia", "Greece", "Italy", "Turkey"], 3),
+    ("\"Feliz Navidad\" means Merry Christmas in which language?", ["Italian", "Portuguese", "French", "Spanish"], 3),
 ]
 
+
+
+def is_locked():
+    return bool(OPEN_TS) and time.time() < OPEN_TS
 
 def card_public(c):
     to = find(c["to"]) if c["to"] != "all" else None
@@ -271,6 +335,8 @@ def handle(r):
             return resp(200, buf.getvalue(), "image/svg+xml")
         if path == "/api/extras":
             with LOCK:
+                if is_locked() and not r.is_host():
+                    return resp(200, {"locked": True, "party": {}, "bring": [], "quizCount": QUIZ_PER_PLAYER, "board": [], "played": []})
                 board = []
                 for pid, q in DATA.get("quiz", {}).items():
                     p = find(pid)
@@ -282,6 +348,8 @@ def handle(r):
                                   "played": list(DATA.get("quiz", {}).keys())})
         if path == "/api/cards":
             with LOCK:
+                if is_locked() and not r.is_host():
+                    return resp(200, {"cards": [], "greetings": GREETINGS, "locked": True})
                 return resp(200, {"cards": [card_public(c) for c in reversed(DATA.get("cards", [])) if c["to"] == "all"],
                                   "greetings": GREETINGS})
         m = re.fullmatch(r"/photos/([0-9a-f]{12})\.jpg", path)
@@ -335,6 +403,8 @@ def handle(r):
             return resp(200, {"you": p["name"], "friend": public(target)})
 
         if path == "/api/cards":
+            if is_locked() and not r.is_host():
+                return err(f"Patience! This opens on {OPEN_LABEL}. 🎄")
             cards = DATA.setdefault("cards", [])
             if len(cards) >= 500:
                 return err("The card box is full. Ask the host to delete some cards.")
@@ -362,6 +432,8 @@ def handle(r):
             return resp(200, card_public(c))
 
         if path == "/api/cards/inbox":
+            if is_locked() and not r.is_host():
+                return err(f"Patience! This opens on {OPEN_LABEL}. 🎄")
             p = find(str(b.get("id")))
             if not p:
                 return err("Choose your name.")
@@ -385,6 +457,8 @@ def handle(r):
             return resp(200, {"ok": True})
 
         if path == "/api/quiz/questions":
+            if is_locked() and not r.is_host():
+                return err(f"Patience! This opens on {OPEN_LABEL}. 🎄")
             p = find(str(b.get("id")))
             if not p:
                 return err("Choose your name.")
@@ -397,6 +471,8 @@ def handle(r):
             return resp(200, {"quiz": [{"q": QUIZ[i][0], "options": QUIZ[i][1]} for i in idx]})
 
         if path == "/api/quiz":
+            if is_locked() and not r.is_host():
+                return err(f"Patience! This opens on {OPEN_LABEL}. 🎄")
             p = find(str(b.get("id")))
             if not p:
                 return err("Choose your name.")
@@ -423,7 +499,7 @@ def handle(r):
 
         # ---- host-only actions ----
         if not r.is_host():
-            return err("Only the host can do that." + (" Enter the host PIN in the Host tab." if HOST_PIN else ""), 403)
+            return err("Only the host can do that." + (" Tap the Host tile and enter the host PIN." if HOST_PIN else ""), 403)
         if path == "/api/start":
             ps = DATA["participants"]
             if len(ps) < 3:

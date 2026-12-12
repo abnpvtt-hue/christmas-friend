@@ -81,5 +81,6 @@ Notes: the free plan runs one web app and asks you to click **Run until 1 month 
 ## 🎉 Party and ❓ Quiz
 
 - **Party**: everyone sees the party title, date, time, place and notes. The host fills them in under Party.
-- **Quiz**: questions about Christmas in Germany, Christmas in India and the birth of Jesus (Bible). Kerala and Bible questions are in Malayalam. Each player gets a random 15 of the 40 questions in the QUIZ list in santa.py. The top scorer wins a gift. Each person plays once with their PIN; the score goes on the leaderboard. The host can reset the quiz in Host.
+- **Quiz**: questions about Christmas in Germany, Christmas in India and the birth of Jesus (Bible). Kerala and Bible questions are in Malayalam. Each player gets a random 20 of the 100 questions in the QUIZ list in santa.py. The top scorer wins a gift. Each person plays once with their PIN; the score goes on the leaderboard. The host can reset the quiz in Host.
 - **Gift ideas**: a list of gender-neutral gifts that usually cost €10–€15 (socks, chocolate, games, candles, power bank and more). Open it from the Gift ideas tile or the button under the budget.
+- **Opens on 20 December**: before OPEN_AT, friends can only join (People) and read Gift ideas. Christmas friend, Party, Quiz and Wish cards show a 🔒 countdown, and the server refuses them too. The host (with the host PIN) can still use and set up everything.
